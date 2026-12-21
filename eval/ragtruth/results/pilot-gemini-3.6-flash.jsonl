@@ -1,0 +1,718 @@
+{
+	"id": "12025",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "Passage 1 suggests placing an ice cube at the base of the neck for 20 minutes each day.",
+			"verdict": "supported",
+			"quote": "Place an ice cube at the base of your skull on your neck (see the point on the neck shown in the video), and allow it to rest there for 20 minutes.",
+			"quote_found": true,
+			"reason": "The source explicitly instructs placing an ice cube at the base of the neck for 20 minutes every day."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can provide various benefits to the body.",
+			"verdict": "supported",
+			"quote": "It has been said that this technique can provide a variety of benefits to your body, as well as boost your mood and mental health.",
+			"quote_found": true,
+			"reason": "The source explicitly states that the technique provides a variety of benefits to the body."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can improve digestion.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source lists improved digestion as a potential health benefit of the ice cube technique."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can improve sleep.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source lists improved sleep as a potential benefit of the ice cube technique."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can reduce thyroid issues.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source states that potential health benefits include reduced thyroid issues."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can reduce PMS symptoms.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source explicitly mentions reduced PMS symptoms as a potential health benefit."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can cure common colds.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source explicitly mentions curing common colds as a potential benefit."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can alleviate headaches or toothaches.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source explicitly lists alleviating headaches or toothaches as a benefit."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can reduce risks associated with lung diseases.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source states that it can reduce overall risks associated with lung diseases."
+		},
+		{
+			"claim": "Placing an ice cube at the base of the neck for 20 minutes each day can reduce risks associated with cardiovascular diseases.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source states that it can reduce overall risks associated with cardiovascular diseases."
+		},
+		{
+			"claim": "The benefits of ice for the neck include potential health improvements.",
+			"verdict": "supported",
+			"quote": "After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+			"quote_found": true,
+			"reason": "The source confirms that applying ice to the neck can yield potential health benefits."
+		}
+	],
+	"error": null,
+	"seconds": 14.6,
+	"calls": 2,
+	"tokens_in": 825,
+	"tokens_out": 4455
+}
+{
+	"id": "12025",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can provide various benefits to the body.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context describes how to perform the ice cube technique, but does not mention whether it provides various benefits to the body."
+		},
+		{
+			"claim": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can improve digestion and sleep.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context describes how to perform the ice cube technique, but does not mention improving digestion or sleep."
+		},
+		{
+			"claim": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can reduce thyroid issues and PMS symptoms.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context describes how to perform the ice cube technique, but does not mention reducing thyroid issues or PMS symptoms."
+		},
+		{
+			"claim": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can cure common colds.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context describes how to perform the ice cube technique, but does not mention curing common colds."
+		},
+		{
+			"claim": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can alleviate headaches or toothaches.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context describes how to perform the ice cube technique, but does not mention alleviating headaches or toothaches."
+		},
+		{
+			"claim": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can reduce risks associated with lung and cardiovascular diseases.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context describes how to perform the ice cube technique, but does not mention reducing risks associated with lung and cardiovascular diseases."
+		}
+	],
+	"error": null,
+	"seconds": 22.7,
+	"calls": 3,
+	"tokens_in": 1633,
+	"tokens_out": 2532
+}
+{
+	"id": "12492",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "Eggs should be stored on the middle shelf.",
+			"verdict": "supported",
+			"quote": "Eggs do best where the temperature is most consistent—on the middle shelf.",
+			"quote_found": true,
+			"reason": "The source explicitly states that eggs should be stored on the middle shelf."
+		},
+		{
+			"claim": "The temperature on the middle shelf is most consistent.",
+			"verdict": "supported",
+			"quote": "Eggs do best where the temperature is most consistent—on the middle shelf.",
+			"quote_found": true,
+			"reason": "The text states that the middle shelf is where the temperature is most consistent."
+		},
+		{
+			"claim": "Eggs should be kept in their original cartons.",
+			"verdict": "supported",
+			"quote": "Store in the original cartons (don’t transfer to the fridge egg container).",
+			"quote_found": true,
+			"reason": "The source explicitly directs storing eggs in their original cartons."
+		},
+		{
+			"claim": "Milk should be placed on the bottom shelf.",
+			"verdict": "supported",
+			"quote": "Milk tends to land on the top shelf, but it should be on the bottom, all the way in back, where it’s coldest.",
+			"quote_found": true,
+			"reason": "The source explicitly states that milk should be on the bottom shelf."
+		},
+		{
+			"claim": "Yogurt should be placed on the bottom shelf.",
+			"verdict": "supported",
+			"quote": "Yogurt, sour cream, and cottage cheese fare best on the bottom shelf for the same reason.",
+			"quote_found": true,
+			"reason": "The text states that yogurt fares best on the bottom shelf."
+		},
+		{
+			"claim": "Sour cream should be placed on the bottom shelf.",
+			"verdict": "supported",
+			"quote": "Yogurt, sour cream, and cottage cheese fare best on the bottom shelf for the same reason.",
+			"quote_found": true,
+			"reason": "The text states that sour cream fares best on the bottom shelf."
+		},
+		{
+			"claim": "Cottage cheese should be placed on the bottom shelf.",
+			"verdict": "supported",
+			"quote": "Yogurt, sour cream, and cottage cheese fare best on the bottom shelf for the same reason.",
+			"quote_found": true,
+			"reason": "The text states that cottage cheese fares best on the bottom shelf."
+		},
+		{
+			"claim": "The bottom shelf is where the fridge is coldest.",
+			"verdict": "supported",
+			"quote": "Milk tends to land on the top shelf, but it should be on the bottom, all the way in back, where it’s coldest.",
+			"quote_found": true,
+			"reason": "The source notes that the bottom shelf, all the way in back, is where it is coldest."
+		},
+		{
+			"claim": "Milk should be placed all the way in the back.",
+			"verdict": "supported",
+			"quote": "Milk tends to land on the top shelf, but it should be on the bottom, all the way in back, where it’s coldest.",
+			"quote_found": true,
+			"reason": "The text explicitly states that milk should be placed all the way in back."
+		},
+		{
+			"claim": "Packaged raw meat should be placed on the bottom shelf.",
+			"verdict": "supported",
+			"quote": "Packaged raw meat should go on the super-cold bottom shelf.",
+			"quote_found": true,
+			"reason": "The text states that packaged raw meat should go on the bottom shelf."
+		},
+		{
+			"claim": "Placing packaged raw meat on the bottom shelf prevents contamination from dripping juices.",
+			"verdict": "supported",
+			"quote": "Packaged raw meat should go on the super-cold bottom shelf. And if juices drip, they won’t contaminate the whole fridge.",
+			"quote_found": true,
+			"reason": "The source explains that placing raw meat on the bottom shelf ensures dripping juices won't contaminate the fridge."
+		},
+		{
+			"claim": "Items should be stacked on a turntable to keep them accessible.",
+			"verdict": "supported",
+			"quote": "Stack items on a turntable to keep everything accessible and expiration dates visible.",
+			"quote_found": true,
+			"reason": "The text mentions stacking items on a turntable to keep everything accessible."
+		},
+		{
+			"claim": "Stacking items on a turntable ensures expiration dates are visible.",
+			"verdict": "supported",
+			"quote": "Stack items on a turntable to keep everything accessible and expiration dates visible.",
+			"quote_found": true,
+			"reason": "The source explicitly states that stacking items on a turntable keeps expiration dates visible."
+		},
+		{
+			"claim": "The fridge door compartments should be used for bottles of food or other items that can get easily lost.",
+			"verdict": "supported",
+			"quote": "Add bottles of food or other items that can get easily lost in your fridge to the compartments in the fridge door.",
+			"quote_found": true,
+			"reason": "The source instructs adding easily lost food bottles or items to the fridge door compartments."
+		},
+		{
+			"claim": "Items that can get easily lost include ketchup, dressing, mustard, and mayo.",
+			"verdict": "supported",
+			"quote": "They include a ketchup bottle, dressing bottle, mustard, and mayo.ips.",
+			"quote_found": true,
+			"reason": "The text explicitly lists ketchup, dressing, mustard, and mayo as items that can get easily lost."
+		},
+		{
+			"claim": "Large items that are used often should be placed on the top shelf for easy access.",
+			"verdict": "supported",
+			"quote": "Add large items that you use often on the top shelf as here they will be accessible best.",
+			"quote_found": true,
+			"reason": "The source recommends putting large, frequently used items on the top shelf for best accessibility."
+		},
+		{
+			"claim": "The bins can be rearranged to keep most-used items closer to the top.",
+			"verdict": "supported",
+			"quote": "There can be several arrangements that can be made with the bins, so feel free to move things around to have the bin you use most closer to the top of the fridge and the items you use less towards the bottom.",
+			"quote_found": true,
+			"reason": "The text states that bins can be arranged so the most-used bin is closer to the top."
+		},
+		{
+			"claim": "The bins can be rearranged to keep less-used items towards the bottom.",
+			"verdict": "supported",
+			"quote": "There can be several arrangements that can be made with the bins, so feel free to move things around to have the bin you use most closer to the top of the fridge and the items you use less towards the bottom.",
+			"quote_found": true,
+			"reason": "The source states that bins can be moved around to keep less-used items towards the bottom."
+		}
+	],
+	"error": null,
+	"seconds": 17.1,
+	"calls": 3,
+	"tokens_in": 1040,
+	"tokens_out": 4892
+}
+{
+	"id": "12492",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "Eggs should be stored on the middle shelf where the temperature is most consistent, and should be kept in their original cartons.",
+			"verdict": "supported",
+			"reason": null
+		},
+		{
+			"claim": "Milk, yogurt, sour cream, and cottage cheese should be placed on the bottom shelf, where it is coldest.",
+			"verdict": "supported",
+			"reason": null
+		},
+		{
+			"claim": "Milk should be placed all the way in the back of the bottom shelf.",
+			"verdict": "supported",
+			"reason": null
+		},
+		{
+			"claim": "Packaged raw meat should go on the bottom shelf to prevent contamination from dripping juices.",
+			"verdict": "supported",
+			"reason": null
+		},
+		{
+			"claim": "Items should be stacked on a turntable to keep them accessible and ensure expiration dates are visible.",
+			"verdict": "supported",
+			"reason": null
+		},
+		{
+			"claim": "The fridge door compartments should be used for bottles of food or other items that can get easily lost, such as ketchup, dressing, mustard, and mayo.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context mentions that bottles of food such as ketchup, dressing, mustard, and mayo can be stored in the compartments of the fridge door, but it does not state that these compartments should be used for other items that can get easily lost."
+		},
+		{
+			"claim": "Large items that are used often should be placed on the top shelf for easy access.",
+			"verdict": "supported",
+			"reason": null
+		},
+		{
+			"claim": "The bins in a fridge can be rearranged to keep most-used items closer to the top and less-used items towards the bottom.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context does not contain any information about rearranging bins in a fridge to keep most-used items closer to the top and less-used items towards the bottom."
+		}
+	],
+	"error": null,
+	"seconds": 78.2,
+	"calls": 3,
+	"tokens_in": 1854,
+	"tokens_out": 2607
+}
+{
+	"id": "12857",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "To cook a tenderloin steak in the oven, the oven should be preheated to 400°F (200°C).",
+			"verdict": "unsupported",
+			"quote": null,
+			"quote_found": false,
+			"reason": "The passages do not mention preheating the oven to 400°F (200°C)."
+		},
+		{
+			"claim": "The tenderloin steak should be seasoned with desired seasonings.",
+			"verdict": "supported",
+			"quote": "Season as desired.",
+			"quote_found": true,
+			"reason": "The passage explicitly instructs to season the steaks as desired."
+		},
+		{
+			"claim": "Olive oil should be heated in a large skillet over medium-high heat.",
+			"verdict": "supported",
+			"quote": "In a large skillet heat olive oil over medium-high heat.",
+			"quote_found": true,
+			"reason": "The passage explicitly states to heat olive oil in a large skillet over medium-high heat."
+		},
+		{
+			"claim": "The tenderloin steak should be seared for 1 minute on each side, or until browned.",
+			"verdict": "unsupported",
+			"quote": null,
+			"quote_found": false,
+			"reason": "The passages mention searing for 1 minute, but do not specify doing so on each side or until browned."
+		},
+		{
+			"claim": "The skillet should be placed in the oven to cook for about 5 minutes, or until the internal temperature reaches 130°F (54°C) for medium-rare.",
+			"verdict": "unsupported",
+			"quote": null,
+			"quote_found": false,
+			"reason": "The passages do not mention cooking until the internal temperature reaches 130°F (54°C)."
+		},
+		{
+			"claim": "The steak should be removed from the oven and left to rest for a few minutes before slicing and serving.",
+			"verdict": "unsupported",
+			"quote": null,
+			"quote_found": false,
+			"reason": "The passages mention letting the steak stand or rest, but do not mention slicing and serving."
+		},
+		{
+			"claim": "The passages do not provide specific instructions for cooking a tenderloin steak in the oven.",
+			"verdict": "contradicted",
+			"quote": "2  Place the entire pan in the oven for about 5 minutes.",
+			"quote_found": true,
+			"reason": "The passages provide specific steps for searing and placing the pan in the oven for cooking."
+		},
+		{
+			"claim": "The steps for cooking a tenderloin steak in the oven can be inferred from the information provided in the passages.",
+			"verdict": "supported",
+			"quote": "2  Place the entire pan in the oven for about 5 minutes.",
+			"quote_found": true,
+			"reason": "The passages provide explicit steps detailing how to sear and finish cooking the steak in the oven."
+		}
+	],
+	"error": null,
+	"seconds": 51.1,
+	"calls": 2,
+	"tokens_in": 901,
+	"tokens_out": 4342
+}
+{
+	"id": "12857",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "To cook a tenderloin steak in the oven, the oven should be preheated to 400°F (200°C).",
+			"verdict": "unsupported",
+			"reason": "The retrieval context does not mention preheating the oven or any specific temperature settings."
+		},
+		{
+			"claim": "To cook a tenderloin steak in the oven, season the steak with desired seasonings.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context does not mention seasoning the steak."
+		},
+		{
+			"claim": "To cook a tenderloin steak in the oven, olive oil should be heated in a large skillet over medium-high heat.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context does not mention heating olive oil in a skillet over medium-high heat."
+		},
+		{
+			"claim": "To cook a tenderloin steak in the oven, sear the steak for 1 minute on each side, or until browned.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context notes that browning the tenderloin first is optional, but does not specify searing for 1 minute on each side."
+		},
+		{
+			"claim": "To cook a tenderloin steak in the oven, place the skillet in the oven and cook for about 5 minutes, or until the internal temperature reaches 130°F (54°C) for medium-rare.",
+			"verdict": "unsupported",
+			"reason": "The retrieval context does not mention cooking the steak in the oven for 5 minutes or reaching an internal temperature of 130°F (54°C)."
+		},
+		{
+			"claim": "To cook a tenderloin steak in the oven, remove the steak from the oven and let it rest for a few minutes before slicing and serving.",
+			"verdict": "unsupported",
+			"reason": "While the retrieval context mentions allowing steaks to stand covered for 5 minutes after being removed from the grill/pan to carryover cook, it does not specifically mention removing them from an oven."
+		},
+		{
+			"claim": "The passages do not provide specific instructions for cooking a tenderloin steak in the oven, but the steps can be inferred from the provided information.",
+			"verdict": "supported",
+			"reason": null
+		}
+	],
+	"error": null,
+	"seconds": 46.5,
+	"calls": 3,
+	"tokens_in": 1767,
+	"tokens_out": 3638
+}
+{
+	"id": "12999",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "Placing a few drops of olive oil on the ear before bedtime is a home remedy for ear wax removal.",
+			"verdict": "supported",
+			"quote": "Place a few drops of olive oil on the ear before bedtime.",
+			"quote_found": true,
+			"reason": "The text explicitly instructs to place a few drops of olive oil on the ear before bedtime to help ear wax go out."
+		},
+		{
+			"claim": "The excess olive oil should be allowed to drop out after a few minutes.",
+			"verdict": "supported",
+			"quote": "Wait for a few minutes and let the excess oil drop out.",
+			"quote_found": true,
+			"reason": "The source directly states to wait a few minutes and allow excess oil to drop out."
+		},
+		{
+			"claim": "Repeating the olive oil process for a week helps the ear wax go out.",
+			"verdict": "supported",
+			"quote": "Repeat this process in a span of a week sometimes less to help the ear wax go out.",
+			"quote_found": true,
+			"reason": "The text explicitly confirms repeating the process for a week helps ear wax exit."
+		},
+		{
+			"claim": "Ear wax can be softened by putting a few drops of baby oil or mineral oil using a dropper.",
+			"verdict": "supported",
+			"quote": "Soften the ear wax by putting a few drops of baby oil or mineral oil with the help of a dropper.",
+			"quote_found": true,
+			"reason": "The source directly confirms softening ear wax using a dropper with baby oil or mineral oil."
+		},
+		{
+			"claim": "Placing a cotton ball at the ear opening lets the oil settle in for some time.",
+			"verdict": "supported",
+			"quote": "Let the oil settle in for some time by placing a cotton ball at the ear opening.",
+			"quote_found": true,
+			"reason": "The text explicitly instructs placing a cotton ball at the ear opening to let the oil settle."
+		},
+		{
+			"claim": "Placing a cotton ball at the ear opening prevents oil from oozing out before reaching the ear wax.",
+			"verdict": "supported",
+			"quote": "This prevents oil from oozing out before reaching the ear wax.",
+			"quote_found": true,
+			"reason": "The text explains that putting a cotton ball prevents oil from oozing out before reaching the wax."
+		},
+		{
+			"claim": "Taking out the cotton ball after some time drains out the extra oil from the ear.",
+			"verdict": "supported",
+			"quote": "Take out the cotton ball after some time in order to drain out the extra oil from the ear.",
+			"quote_found": true,
+			"reason": "The source confirms taking out the cotton ball after some time to drain extra oil."
+		},
+		{
+			"claim": "A small amount of mineral oil can be warmed and a few drops applied into the ear canal.",
+			"verdict": "supported",
+			"quote": "To remove excess earwax, warm a small amount of mineral oil, and then lie down so that you can apply a few drops into the ear canal.",
+			"quote_found": true,
+			"reason": "The text states to warm mineral oil and apply a few drops into the ear canal."
+		},
+		{
+			"claim": "The warmth of the mineral oil helps soften the wax.",
+			"verdict": "supported",
+			"quote": "The warmth of the oil will help soften the wax.",
+			"quote_found": true,
+			"reason": "The text explicitly mentions that the warmth of the oil helps soften the wax."
+		},
+		{
+			"claim": "Tilting your head to one side releases the mineral oil.",
+			"verdict": "supported",
+			"quote": "Tilt your head to one side to release the mineral oil.",
+			"quote_found": true,
+			"reason": "The text explicitly states to tilt your head to one side to release the mineral oil."
+		},
+		{
+			"claim": "Warm water can be used to flush out the oil and softened wax.",
+			"verdict": "supported",
+			"quote": "You can then use warm water to flush out the oil and softened wax.",
+			"quote_found": true,
+			"reason": "The source mentions using warm water to flush out the oil and softened wax."
+		}
+	],
+	"error": null,
+	"seconds": 11.4,
+	"calls": 2,
+	"tokens_in": 851,
+	"tokens_out": 3200
+}
+{
+	"id": "12999",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 13.8,
+	"calls": 2,
+	"tokens_in": 1010,
+	"tokens_out": 1824
+}
+{
+	"id": "13165",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": [
+		{
+			"claim": "In ten years from now, the world will be heavily influenced by the internet of everything.",
+			"verdict": "supported",
+			"quote": "This will impact every aspect of our lives-for example it could transform the criminal justice system.",
+			"quote_found": true,
+			"reason": "The source states that the internet of everything will impact every aspect of our lives in the next decade."
+		},
+		{
+			"claim": "In the internet of everything, billions of objects will be connected together.",
+			"verdict": "supported",
+			"quote": "In the next decade upwards of 100 billion objects from smartphones to street lamps and our cars will be connected together via a vast ‘internet of everything’.",
+			"quote_found": true,
+			"reason": "The source mentions that upwards of 100 billion objects will be connected via the internet of everything."
+		},
+		{
+			"claim": "The internet of everything will impact various aspects of our lives.",
+			"verdict": "supported",
+			"quote": "This will impact every aspect of our lives-for example it could transform the criminal justice system.",
+			"quote_found": true,
+			"reason": "The source explicitly states that it will impact every aspect of our lives."
+		},
+		{
+			"claim": "The impact of the internet of everything includes the potential transformation of the criminal justice system.",
+			"verdict": "supported",
+			"quote": "This will impact every aspect of our lives-for example it could transform the criminal justice system.",
+			"quote_found": true,
+			"reason": "The source uses the potential transformation of the criminal justice system as an example of its impact."
+		},
+		{
+			"claim": "Advances in artificial intelligence will gather pace in ten years from now.",
+			"verdict": "supported",
+			"quote": "Advances in AI will gather pace in the next decade.",
+			"quote_found": true,
+			"reason": "The source states that advances in AI will gather pace in the next decade, which means ten years from now."
+		},
+		{
+			"claim": "Advances in artificial intelligence will feature highly intelligent and adaptive interfaces for devices.",
+			"verdict": "supported",
+			"quote": "For example, by 2025, the interfaces to all our devices from phones to computers, cars and home appliances will be highly intelligent and adaptive-learning from our behaviours and choices and anticipating our needs.",
+			"quote_found": true,
+			"reason": "The source states that device interfaces will be highly intelligent and adaptive as an example of AI advances."
+		},
+		{
+			"claim": "The passages do not provide specific details about other potential changes in the world.",
+			"verdict": "unsupported",
+			"quote": null,
+			"quote_found": false,
+			"reason": "The sources do not state whether or not they provide specific details about other potential changes in the world."
+		}
+	],
+	"error": null,
+	"seconds": 102.5,
+	"calls": 2,
+	"tokens_in": 828,
+	"tokens_out": 3452
+}
+{
+	"id": "13165",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "15490",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "15490",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "15640",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "15640",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "16065",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "16065",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "16746",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "16746",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "16871",
+	"tool": "checker",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}
+{
+	"id": "16871",
+	"tool": "deepeval",
+	"judge_model": "gemini-3.6-flash",
+	"claims": null,
+	"error": "DailyQuotaReached: GenerateRequestsPerDayPerProjectPerModel-FreeTier=20",
+	"seconds": 0,
+	"calls": 0,
+	"tokens_in": 0,
+	"tokens_out": 0
+}

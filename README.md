@@ -80,6 +80,10 @@ Some metrics need a model to read the answer, for example to check that each cla
 - Every result records which judge model and prompt version produced it.
 - **During development** the judge is a local model run with Ollama (see [Run it](#run-it)). Hosted judges such as Claude or GPT can be added later.
 
+### How good is the Grounded check?
+
+On 200 human-labelled answers from RAGTruth, using the same local judge for both tools, it caught **85%** of hallucinated answers against **58%** for DeepEval's faithfulness metric (answer F1 67% vs 50%, on the 183 answers both finished). It also flagged 43% of clean answers, which is the main thing to fix. Method, full results and limits: [eval/ragtruth](eval/ragtruth/README.md).
+
 ### Adding a metric
 
 Copy a YAML file and change it. No code is needed when an existing check fits:
@@ -189,5 +193,6 @@ frontend/
   src/app/             routes: / (Overview), /runs, /runs/[id]
   src/components/      the screens and shared pieces (status chips, evidence badges)
   src/lib/             typed API client, labels, polling hook
+eval/ragtruth/         the Grounded check and DeepEval scored against human labels
 scripts/compare/       the same sample run evaluated with DeepEval and Arize Phoenix, for comparison
 ```

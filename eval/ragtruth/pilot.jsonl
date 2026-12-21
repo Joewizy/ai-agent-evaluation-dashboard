@@ -1,0 +1,185 @@
+{
+	"id": "12025",
+	"source_id": "14320",
+	"model": "gpt-3.5-turbo-0613",
+	"question": "benefits of ice for neck",
+	"passages": [
+		"All it requires is that every day you lay on your tummy. Place an ice cube at the base of your skull on your neck (see the point on the neck shown in the video), and allow it to rest there for 20 minutes. Do this in the morning on an empty stomach and before you go to sleep. It has been said that this technique can provide a variety of benefits to your body, as well as boost your mood and mental health. After consistent use for a month potential health benefits include improved digestion and sleep, reduced thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce overall risks associated with lung and cardiovascular diseases.",
+		"For the hardcore: Ice bath Grab three bags of ice from a convenience store and fill your bath tub halfway full with cold water. Pour the ice in. (The first few times you take an ice bath, only immerse your lower body, from the hips down. After you get more comfortable with sitting in the ice bath, begin slowly lowering your upper torso until submerged, up to your neck if you can handle it.) Sip a cup of hot tea and read a magazine to take your mind off the bath.",
+		"Woman Places An Ice Cube On This Spot Of Her Neck For A Month. I Had No Idea It Would Do THIS For as long as man has existed on earth he has been searching for a fountain of youth."
+	],
+	"response": "Passage 1 suggests that placing an ice cube at the base of the neck for 20 minutes each day can provide various benefits to the body, improve digestion and sleep, reduce thyroid issues and PMS symptoms, cure common colds, alleviate headaches or toothaches, and reduce risks associated with lung and cardiovascular diseases. Therefore, the benefits of ice for the neck include these potential health improvements.",
+	"hallucinated": true,
+	"labels": [
+		{
+			"start": 51,
+			"end": 67,
+			"text": "base of the neck",
+			"label_type": "Subtle Conflict",
+			"implicit_true": false,
+			"due_to_null": false
+		}
+	]
+}
+{
+	"id": "12492",
+	"source_id": "14400",
+	"model": "gpt-4-0613",
+	"question": "how to organise your fridge",
+	"passages": [
+		"1. Eggs do best where the temperature is most consistent—on the middle shelf. Store in the original cartons (don’t transfer to the fridge egg container). 2. Milk tends to land on the top shelf, but it should be on the bottom, all the way in back, where it’s coldest. 3.Yogurt, sour cream, and cottage cheese fare best on the bottom shelf for the same reason.Stack items on a turntable to keep everything accessible and expiration dates visible.4. Packaged raw meat should go on the super-cold bottom shelf. And if juices drip, they won’t contaminate the whole fridge. 5.ogurt, sour cream, and cottage cheese fare best on the bottom shelf for the same reason. Stack items on a turntable to keep everything accessible and expiration dates visible. 4. Packaged raw meat should go on the super-cold bottom shelf. And if juices drip, they won’t contaminate the whole fridge. 5.",
+		"2. Add bottles of food or other items that can get easily lost in your fridge to the compartments in the fridge door. They include a ketchup bottle, dressing bottle, mustard, and mayo.ips. 1  There can be several arrangements that can be made with the bins, so feel free to move things around to have the bin you use most closer to the top of the fridge and the items you use less towards the bottom. 2  Add large items that you use often on the top shelf as here they will be accessible best.",
+		"Comment. Organizing Your Refrigerator: Helpful tips on how to organize a refrigerator with food safety in mind Featured Product: KitchenAid® Built-In French Door Bottom-Freezer Refrigerator.More Less.rganizing Your Refrigerator: Helpful tips on how to organize a refrigerator with food safety in mind Featured Product: KitchenAid® Built-In French Door Bottom-Freezer Refrigerator. More Less."
+	],
+	"response": "Eggs should be stored on the middle shelf where the temperature is most consistent, and should be kept in their original cartons. Milk, yogurt, sour cream, and cottage cheese should be placed on the bottom shelf, where it is coldest, with milk being placed all the way in the back. Packaged raw meat should also go on the bottom shelf to prevent contamination from dripping juices. Items should be stacked on a turntable to keep them accessible and ensure expiration dates are visible. The fridge door compartments should be used for bottles of food or other items that can get easily lost, such as ketchup, dressing, mustard, and mayo. Large items that are used often should be placed on the top shelf for easy access. The bins can be rearranged to keep most-used items closer to the top and less-used items towards the bottom.",
+	"hallucinated": false,
+	"labels": []
+}
+{
+	"id": "12857",
+	"source_id": "14460",
+	"model": "llama-2-70b-chat",
+	"question": "how to cook a tenderloin steak in the oven",
+	"passages": [
+		"Place meat on grill rack over heat. Cover the grill.) Remove steaks from grill; cover and let stand for 5 minutes. For more tenderloin steak recipes, see: Grilled Steak and Peppers Grilled Beef Fillet with Portobello Relish Beef Tenderloins with Wine Sauce Try filet mignon! Our best filet mignon cooking tips.tep 2: Roast or grill the tenderloin. Roast: Browning the tenderloin first is optional, but it does caramelize the outside and lock in the juices. In a large skillet heat olive oil over medium-high heat.",
+		"Start with beef tenderloin steaks cut 3/4 inch to 1 inch thick (1 inch for grilling). Trim fat from steaks. Season as desired. Timings below are based on meat removed directly from the refrigerator.tep 2: Roast or grill the tenderloin. Roast: Browning the tenderloin first is optional, but it does caramelize the outside and lock in the juices. In a large skillet heat olive oil over medium-high heat.",
+		"1 Let the steak sear for 1 minute. 2  Place the entire pan in the oven for about 5 minutes. 3  Poke the fleshy lump at the base of your palm, where it intersects with your thumb. Remove the steaks from the pan and place to the side, in a warm location, on a plate. 2  They will continue to (carryover) cook, on their own. 3  This should bring them up to a nice medium-rare, while also allowing the muscle to relax, again, and the juices to settle within the meat."
+	],
+	"response": "Based on the given passages, here's how to cook a tenderloin steak in the oven:\n\n1. Preheat the oven to 400°F (200°C).\n2. Season the tenderloin steak with desired seasonings.\n3. Heat olive oil in a large skillet over medium-high heat.\n4. Sear the tenderloin steak for 1 minute on each side, or until browned.\n5. Place the skillet in the oven and cook for about 5 minutes, or until the internal temperature reaches 130°F (54°C) for medium-rare.\n6. Remove the steak from the oven and let it rest for a few minutes before slicing and serving.\n\nNote: The passages do not provide specific instructions for cooking a tenderloin steak in the oven, but the steps above can be inferred from the information provided.",
+	"hallucinated": false,
+	"labels": []
+}
+{
+	"id": "12999",
+	"source_id": "14485",
+	"model": "llama-2-7b-chat",
+	"question": "home remedies for ear wax removal",
+	"passages": [
+		"Place a few drops of olive oil on the ear before bedtime. Wait for a few minutes and let the excess oil drop out. Repeat this process in a span of a week sometimes less to help the ear wax go out. Once the ear wax goes out, take it out with the use of clean cotton. Salt Water.",
+		"3. Baby Oil/Glycerin. Soften the ear wax by putting a few drops of baby oil or mineral oil with the help of a dropper. Let the oil settle in for some time by placing a cotton ball at the ear opening. This prevents oil from oozing out before reaching the ear wax. Take out the cotton ball after some time in order to drain out the extra oil from the ear. Oil helps to soften the impacted ear wax while facilitating the removal of ear wax.",
+		"To remove excess earwax, warm a small amount of mineral oil, and then lie down so that you can apply a few drops into the ear canal. The warmth of the oil will help soften the wax. Tilt your head to one side to release the mineral oil. You can then use warm water to flush out the oil and softened wax."
+	],
+	"response": "Based on the provided passages, here are some home remedies for ear wax removal:\n\n1. Place a few drops of olive oil on the ear before bedtime and let the excess oil drop out after a few minutes. Repeat this process for a week to help the ear wax go out. (Passage 1)\n2. Soften the ear wax by putting a few drops of baby oil or mineral oil using a dropper. Let the oil settle in for some time by placing a cotton ball at the ear opening, preventing oil from oozing out before reaching the ear wax. Take out the cotton ball after some time to drain out the extra oil from the ear. (Passage 2)\n3. Warm a small amount of mineral oil and apply a few drops into the ear canal. The warmth of the oil will help soften the wax. Tilt your head to one side to release the mineral oil and use warm water to flush out the oil and softened wax. (Passage 3)\n\nUnable to answer based on given passages.",
+	"hallucinated": false,
+	"labels": []
+}
+{
+	"id": "13165",
+	"source_id": "15113",
+	"model": "gpt-3.5-turbo-0613",
+	"question": "the world in ten years from now",
+	"passages": [
+		"1 In the next decade upwards of 100 billion objects from smartphones to street lamps and our cars will be connected together via a vast ‘internet of everything’. 2  This will impact every aspect of our lives-for example it could transform the criminal justice system. Advances in AI will gather pace in the next decade. 2  For example, by 2025, the interfaces to all our devices from phones to computers, cars and home appliances will be highly intelligent and adaptive-learning from our behaviours and choices and anticipating our needs. 3  Internet of Life.",
+		"1 Internet of Life. 2  In the next decade upwards of 100 billion objects from smartphones to street lamps and our cars will be connected together via a vast ‘internet of everything’.3  This will impact every aspect of our lives-for example it could transform the criminal justice system. Advances in AI will gather pace in the next decade. 2  For example, by 2025, the interfaces to all our devices from phones to computers, cars and home appliances will be highly intelligent and adaptive-learning from our behaviours and choices and anticipating our needs. 3  Internet of Life.",
+		"We're just at the beginning of the beginning of all these kind of changes. There's a sense that all the big things have happened, but relatively speaking, nothing big has happened yet. In 20 years from now we'll look back and say, 'Well, nothing really happened in the last 20 years.'.The Edge Kevin Kelly. The world is hitting its stride in technological advances, and futurists have been making wild-sounding bets on what we'll accomplish in the not-so-distant future.e're just at the beginning of the beginning of all these kind of changes. There's a sense that all the big things have happened, but relatively speaking, nothing big has happened yet. In 20 years from now we'll look back and say, 'Well, nothing really happened in the last 20 years.'."
+	],
+	"response": "Based on the given passages, in ten years from now, the world will be heavily influenced by the internet of everything, where billions of objects will be connected together. This will impact various aspects of our lives, including the potential transformation of the criminal justice system. Advances in artificial intelligence will also gather pace, with highly intelligent and adaptive interfaces for our devices. However, the passages do not provide specific details about other potential changes in the world.",
+	"hallucinated": false,
+	"labels": []
+}
+{
+	"id": "15490",
+	"source_id": "15502",
+	"model": "llama-2-13b-chat",
+	"question": "how to leave hickeys",
+	"passages": [
+		"Using Home Remedies. 1  1. Apply ice to the hickey. Placing an ice pack on the hickey as soon as possible can help to constrict blood vessels and reduce swelling. 2  2. Place heat on your hickey. If your hickey is swollen after two days, you may want to apply a warm compress to the area. 3  3. Apply some aloe vera to the hickey.",
+		"What you DON'T want to do (based on my personal experience with others): 1  Slobber. 2  Bite too hard, too deep, too fast. 3  Bite straight down into the skin.  Nip or give small, shorter 1  bites. Initiate a bite before asking permission.",
+		"Learning how to give a proper hickey will most certainly leave behind your mark of lust. Find a private place for you and your partner to be intimate without interruption. Rid yourselves of all distractions. Turn off the television, radio, cell phone and pager. Focus your entire attention on your partner. Begin to kiss and caress each other in a playful yet seductive manner. Move from kissing your partner's lips down to the neck. Slowly kiss the neck and decide on a place where you want to leave the hickey."
+	],
+	"response": "Based on the given passages, here are some steps on how to leave a hickey:\n\n1. Apply ice to the hickey to constrict blood vessels and reduce swelling (Passage 1).\n2. If the hickey is swollen after two days, apply a warm compress to the area (Passage 1).\n3. Avoid slobbering, biting too hard, too deep, or too fast, and biting straight down into the skin (Passage 2). Instead, give short, gentle nips (Passage 2).\n4. Find a private place for intimacy and focus your attention on your partner (Passage 3).\n5. Start with kissing and caressing each other in a playful and seductive manner, then move down to the neck and decide on a spot where you want to leave the hickey (Passage 3).\n\nHowever, it is important to note that leaving hickeys is a form of physical expression of affection and it is not appropriate to force someone to receive one if they do not consent. Always prioritize mutual consent and respect in any physical activity with your partner.",
+	"hallucinated": true,
+	"labels": [
+		{
+			"start": 692,
+			"end": 953,
+			"text": "it is important to note that leaving hickeys is a form of physical expression of affection and it is not appropriate to force someone to receive one if they do not consent. Always prioritize mutual consent and respect in any physical activity with your partner.",
+			"label_type": "Evident Baseless Info",
+			"implicit_true": false,
+			"due_to_null": false
+		}
+	]
+}
+{
+	"id": "15640",
+	"source_id": "15527",
+	"model": "llama-2-13b-chat",
+	"question": "what is pulse vegetables",
+	"passages": [
+		"Need to know for homework a definition of pulse vegetables and a few examples thanks :D. Source(s): pulse vegetables: https://shortly.im/evMtd.eed to know for homework a definition of pulse vegetables and a few examples thanks :D. Source(s): pulse vegetables: https://shortly.im/evMtd.",
+		"a pulse vegetable is an annual leguminous crop yielding from one to twelve seeds of variable size, shape, and color within a pod.OUR PULSE   Your pulse indicates how many times per minute your heart beats. It's your heart rate, and is one of your vital signs. You can feel your pulse on your wrist … below your thumb and also on the side of your neck.",
+		"Pulses include beans, lentils and peas. They are a cheap, low-fat source of protein, fibre, vitamins and minerals, and they count towards your recommended five daily portions of fruit and vegetables. A pulse is an edible seed that grows in a pod.Pulses include all beans, peas and lentils, such as: 1  baked beans. 2  red, green, yellow and brown lentils.3  chickpeas (chana or garbanzo beans). 4  garden peas. 5  black-eyed peas. 6  runner beans. pulse is an edible seed that grows in a pod. Pulses include all beans, peas and lentils, such as: 1  baked beans. 2  red, green, yellow and brown lentils. 3  chickpeas (chana or garbanzo beans). 4  garden peas."
+	],
+	"response": "Based on the provided passages, here is the answer to the question:\n\nPulse vegetables are annual leguminous crops that yield one to twelve seeds of varying sizes, shapes, and colors within a pod. Examples of pulse vegetables include beans, lentils, and peas.",
+	"hallucinated": false,
+	"labels": []
+}
+{
+	"id": "16065",
+	"source_id": "12168",
+	"model": "llama-2-7b-chat",
+	"question": "what has colorado done with weed money",
+	"passages": [
+		"During the first month of recreational marijuana sales, Colorado's licensed dispensaries generated a total of more than $14 million, putting about $2 million of tax revenue into state coffers in the process.",
+		"Colorado voters overwhelmingly supported state taxes on marijuana, and the state collected tens of millions of dollars in the first year of legalization. But in a strange twist, all those taxes raised from pot may have to be refunded because of a quirk in the state's constitution.",
+		"A stack of cash collected from a Colorado marijuana store sits on a table at a security firm in this file photo. Marijuana businesses in Colorado have generated about $63 million in taxes in 2014, the first year of legal recreational marijuana sales."
+	],
+	"response": "Based on the provided passages, here is what Colorado has done with the revenue generated from marijuana:\n\nPassage 1 states that during the first month of recreational marijuana sales in Colorado, licensed dispensaries generated a total of over $14 million and put about $2 million of tax revenue into state coffers.\n\nPassage 3 states that marijuana businesses in Colorado have generated about $63 million in taxes in 2014, the first year of legal recreational marijuana sales.\n\nTherefore, according to these passages, Colorado has collected around $85 million in tax revenue from marijuana sales in 2014 ($63 million + $2 million).\n\nAs for Passage 2, it mentions that there may be a need to refund some of the taxes raised from pot due to a quirk in the state's constitution, but does not provide any specific information on how much revenue has been refunded or if any refunds have actually taken place. Therefore, I cannot provide an answer based on this passage alone.",
+	"hallucinated": true,
+	"labels": [
+		{
+			"start": 479,
+			"end": 604,
+			"text": "Therefore, according to these passages, Colorado has collected around $85 million in tax revenue from marijuana sales in 2014",
+			"label_type": "Evident Conflict",
+			"implicit_true": false,
+			"due_to_null": false
+		}
+	]
+}
+{
+	"id": "16746",
+	"source_id": "12283",
+	"model": "gpt-4-0613",
+	"question": "weather in big bear city ca",
+	"passages": [
+		"0am:The Big Bear City, CA forecast for Mar 06 is 28 degrees and Cloudy. There is 93 percentage chance of rain and 18 mph winds from the West-Northwest. 3am:The Big Bear City, CA forecast for Mar 06 is 28 degrees and Clear. There is 83 percentage chance of rain and 17 mph winds from the West-Northwest. 6am:The Big Bear City, CA forecast for Mar 06 is 25 degrees and Clear. There is 63 percentage chance of rain and 14 mph winds from the West-Northwest.",
+		"0am:The Big Bear City, CA forecast for Apr 16 is 48 degrees and Cloudy. There is 33 percentage chance of rain and 4 mph winds from the West-Southwest. 3am:The Big Bear City, CA forecast for Apr 16 is 43 degrees and Overcast. There is 33 percentage chance of rain and 4 mph winds from the West-Southwest. 6am:The Big Bear City, CA forecast for Apr 16 is 43 degrees and Clear. There is 34 percentage chance of rain and 3 mph winds from the West-Southwest.",
+		"9am:The Big Bear City, CA forecast for Apr 16 is 50 degrees and Partly cloudy. There is 24 percentage chance of rain and 3 mph winds from the Southwest. 12am:The Big Bear City, CA forecast for Apr 16 is 59 degrees and Sunny. There is 12 percentage chance of rain and 4 mph winds from the South-Southwest."
+	],
+	"response": "The weather in Big Bear City, CA varies depending on the time of the year. On March 6, the temperature ranges from 25 to 28 degrees with a chance of rain varying from 63% to 93% and winds from the West-Northwest at 14 to 18 mph. On April 16, the temperature ranges from 43 to 59 degrees with a chance of rain between 24% and 34% and winds from the West-Southwest and South-Southwest at 3 to 4 mph.",
+	"hallucinated": true,
+	"labels": [
+		{
+			"start": 294,
+			"end": 328,
+			"text": "chance of rain between 24% and 34%",
+			"label_type": "Evident Conflict",
+			"implicit_true": false,
+			"due_to_null": false
+		}
+	]
+}
+{
+	"id": "16871",
+	"source_id": "12303",
+	"model": "llama-2-70b-chat",
+	"question": "how to bake a salmon steak in the oven",
+	"passages": [
+		"Bake Until Opaque and Flaky. Preheat the oven to 450 degrees F for fillets or 350 degrees F for a dressed fish. You can bake the fillets at a lower temperature, if desired, but remember to increase the cooking time. Bake salmon fillets or steaks, uncovered, for 4 to 6 minutes per 1/2-inch thickness.For a dressed salmon, bake for 6 to 9 minutes per 8 ounces of fish. To test for doneness, insert a fork into the salmon and gently twist. The salmon is done as soon as it begins to flake. Be sure to test at the minimum baking time.ake salmon fillets or steaks, uncovered, for 4 to 6 minutes per 1/2-inch thickness. For a dressed salmon, bake for 6 to 9 minutes per 8 ounces of fish. To test for doneness, insert a fork into the salmon and gently twist.",
+		"Preheat the oven to 400 degrees F. Sprinkle salmon with 2 teaspoons olive oil, salt, and pepper. Stir the tomatoes, shallots, 2 tablespoons of oil, lemon juice, oregano, thyme, salt and pepper in a medium bowl to blend.Place a salmon fillet, oiled side down, atop a sheet of foil. Wrap the ends of the foil to form a spiral shape.prinkle salmon with 2 teaspoons olive oil, salt, and pepper. Stir the tomatoes, shallots, 2 tablespoons of oil, lemon juice, oregano, thyme, salt and pepper in a medium bowl to blend.",
+		"Preheat the oven to 450 degrees F. Season salmon with salt and pepper. Place salmon, skin side down, on a non-stick baking sheet or in a non-stick pan with an oven-proof handle. Bake until salmon is cooked through, about 12 to 15 minutes.Serve with the Toasted Almond Parsley Salad and squash, if desired.Mince the shallot and add to a small bowl.irections. Preheat the oven to 450 degrees F. Season salmon with salt and pepper. Place salmon, skin side down, on a non-stick baking sheet or in a non-stick pan with an oven-proof handle. Bake until salmon is cooked through, about 12 to 15 minutes. Serve with the Toasted Almond Parsley Salad and squash, if desired."
+	],
+	"response": "Based on the given passages, here's how to bake a salmon steak in the oven:\n\nPreheat the oven to 450 degrees F. Season the salmon steak with salt and pepper. Place the salmon steak, skin side down, on a non-stick baking sheet or in a non-stick pan with an oven-proof handle. Bake for 12 to 15 minutes, or until the salmon is cooked through.\n\nTo test for doneness, insert a fork into the salmon and gently twist. The salmon is done as soon as it begins to flake. Be sure to test at the minimum baking time.\n\nAlternatively, you can also bake the salmon fillets or steaks, uncovered, for 4 to 6 minutes per 1/2-inch thickness. For a dressed salmon, bake for 6 to 9 minutes per 8 ounces of fish.\n\nIt's important to note that the cooking time may vary depending on the thickness of the salmon steak and the oven temperature. It's always better to err on the side of caution and check for doneness earlier rather than later to avoid overcooking the fish.",
+	"hallucinated": true,
+	"labels": [
+		{
+			"start": 693,
+			"end": 948,
+			"text": "It's important to note that the cooking time may vary depending on the thickness of the salmon steak and the oven temperature. It's always better to err on the side of caution and check for doneness earlier rather than later to avoid overcooking the fish.",
+			"label_type": "Subtle Baseless Info",
+			"implicit_true": true,
+			"due_to_null": false
+		}
+	]
+}
