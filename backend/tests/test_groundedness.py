@@ -3,9 +3,10 @@ from datetime import datetime, timezone
 import pytest
 
 from app import judge
-from app.checks import claims_supported, sources_for
+from app.checks import claims_supported, sources_for, split_grounded_claims
 from app.evaluate import load_metrics
 from app.schemas import Run
+from tests.conftest import split_reply
 
 grok_run = {
     "id": "r1",
@@ -24,7 +25,7 @@ def fake_judge(monkeypatch, claims, verdicts):
     """Answer the first judge call with claims and the second with verdicts."""
     def ask(prompt, shape, model=None):
         if "claims" in shape["properties"]:
-            return {"claims": claims}
+            return split_reply(claims, shape)
         return {"verdicts": [{**v, "claim_id": number} for number, v in enumerate(verdicts, start=1)]}
     monkeypatch.setattr(judge, "ask", ask)
 
@@ -51,7 +52,7 @@ def test_wrong_price_explains_why(monkeypatch):
     assert 'Not in the sources: "You can cancel anytime."' in outcome.reason
     assert "get_latest_prices" not in outcome.reason  # linking failed steps to wrong claims is diagnosis's job
     assert outcome.judge_model == "qwen3:8b"
-    assert outcome.judge_prompt_version == "groundedness-v4"
+    assert outcome.judge_prompt_version == "groundedness-v5"
 
 
 def test_all_claims_backed(monkeypatch):
@@ -74,6 +75,38 @@ def test_made_up_quote_is_flagged(monkeypatch):
     outcome = claims_supported(Run(**grok_run), groundedness)
     assert "the judge's quote isn't in the text it was checking against" in outcome.evidence[0].note
     assert "treat this result with care" in outcome.reason
+
+
+ABOUT_SOURCES = {"claim": "The pricing page explains the plans.", "kind": "about_sources"}
+
+
+def test_statements_about_the_sources_are_not_scored(monkeypatch):
+    fake_judge(
+        monkeypatch,
+        claims=[ABOUT_SOURCES, "The pricing page says Premium+ is $45 a month."],
+        verdicts=[verdict("", "contradicted", "Premium+ costs $40 per month.")],
+    )
+    outcome = claims_supported(Run(**grok_run), groundedness)
+    # A fact credited to a source is still checked, so a misquoted source is still caught.
+    assert [e.item for e in outcome.evidence] == ["The pricing page says Premium+ is $45 a month."]
+    assert outcome.score == 0.0
+
+
+@pytest.mark.parametrize("claim, kept", [
+    ("Passage 2 gives a price of $15 a month.", True),
+    ("Passages 1 and 3 explain the plans.", False),
+])
+def test_a_figure_is_checked_even_when_labelled_about_the_sources(monkeypatch, claim, kept):
+    fake_judge(monkeypatch, claims=[{"claim": claim, "kind": "about_sources"}], verdicts=[])
+    assert split_grounded_claims("...", "qwen3:8b") == ([claim] if kept else [])
+
+
+def test_answer_with_only_statements_about_the_sources_is_skipped(monkeypatch):
+    fake_judge(monkeypatch, claims=[ABOUT_SOURCES], verdicts=[])
+    outcome = claims_supported(Run(**grok_run), groundedness)
+    assert outcome.score is None
+    assert not outcome.could_not_run
+    assert "no factual claims" in outcome.skipped_reason
 
 
 def test_no_sources_is_skipped():
@@ -125,7 +158,7 @@ def capture_check_prompt(monkeypatch):
 
     def ask(prompt, shape, model=None):
         if "claims" in shape["properties"]:
-            return {"claims": ["Arsenal play Liverpool on Sunday."]}
+            return split_reply(["Arsenal play Liverpool on Sunday."], shape)
         sent["prompt"] = prompt
         return {"verdicts": [{**verdict("Arsenal play Liverpool on Sunday.", "contradicted", "Arsenal vs Chelsea, Saturday 3pm"), "claim_id": 1}]}
     monkeypatch.setattr(judge, "ask", ask)
@@ -173,7 +206,7 @@ def outcome_with_raw_verdicts(monkeypatch, raw):
     claims = ["Premium+ is $40 a month.", "Grok Premium is $8 a month."]
 
     def ask(prompt, shape, model=None):
-        return {"claims": claims} if "claims" in shape["properties"] else {"verdicts": raw}
+        return split_reply(claims, shape) if "claims" in shape["properties"] else {"verdicts": raw}
     monkeypatch.setattr(judge, "ask", ask)
     return claims_supported(Run(**grok_run), groundedness)
 

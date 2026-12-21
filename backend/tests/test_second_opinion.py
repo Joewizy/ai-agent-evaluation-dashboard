@@ -4,6 +4,7 @@ from app import judge
 from app.quotes import quote_is_in
 from app.judge_checks import quote_problems
 from app.schemas import Evidence
+from tests.conftest import split_reply
 from tests.test_evidence import CLAIM, PRICES, by_pattern, diagnosis_for, numbered, verdict
 
 FIRST, SECOND = "qwen3:8b", "gemma3:4b"
@@ -15,7 +16,7 @@ def two_judges(monkeypatch, first, second, second_down=False):
 
     def ask(prompt, shape, model=None):
         if "claims" in shape["properties"]:
-            return {"claims": [CLAIM]}
+            return split_reply([CLAIM], shape)
         if model == SECOND:
             calls["second_asked"] += 1
             if second_down:
@@ -41,7 +42,7 @@ def test_agreement_keeps_the_explanation_and_is_recorded(monkeypatch):
     [record] = diagnosis.second_opinions
     assert (record.claim, record.original_model, record.model, record.agreed) == (CLAIM, FIRST, SECOND, True)
     assert record.original_verdict == record.verdict == "contradicted"
-    assert record.prompt_version == "groundedness-v4"
+    assert record.prompt_version == "groundedness-v5"
 
 
 def test_disagreement_sets_the_explanation_aside(monkeypatch):

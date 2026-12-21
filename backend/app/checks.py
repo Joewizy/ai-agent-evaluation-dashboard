@@ -101,6 +101,16 @@ SPLIT_PROMPT = """Split the answer into short, standalone factual claims. Keep n
 
 Answer: {answer}"""
 
+# Grounded only: a statement about the sources can't be checked against the sources. The judge labels each claim and
+# code drops the "about_sources" ones, because small models ignore an instruction to leave them out.
+GROUNDED_SPLIT_PROMPT = """Split the answer into short, standalone claims. Keep numbers and names exactly as written. Don't add anything that isn't in the answer.
+
+Give each claim a "kind":
+- "about_sources": it only describes the source material (passages, documents, context, search results) or whether the question can be answered. It says what a source covers, contains or leaves out, without giving the fact itself. Examples: "Document 2 explains the opening hours", "The documents don't mention ticket prices", "I can't answer this from the documents".
+- "fact": everything else, even if it looks wrong or unsupported. A fact credited to a source is still a "fact": "Document 2 says the museum opens at 9".
+
+Answer: {answer}"""
+
 CHECK_PROMPT = """For each numbered claim, decide if the {reference_name} supports it. Use only the {reference_name}, not your own knowledge. Give exactly one verdict per claim and put the claim's number in "claim_id".
 - "supported": the {reference_name} states it or clearly implies it.
 - "contradicted": the {reference_name} says something different.
@@ -117,6 +127,24 @@ Claims:
 CLAIMS_SHAPE = {
     "type": "object",
     "properties": {"claims": {"type": "array", "items": {"type": "string"}}},
+    "required": ["claims"],
+}
+
+LABELLED_CLAIMS_SHAPE = {
+    "type": "object",
+    "properties": {
+        "claims": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "claim": {"type": "string"},
+                    "kind": {"type": "string", "enum": ["fact", "about_sources"]},
+                },
+                "required": ["claim", "kind"],
+            },
+        }
+    },
     "required": ["claims"],
 }
 
@@ -140,7 +168,7 @@ VERDICTS_SHAPE = {
     "required": ["verdicts"],
 }
 
-GROUNDEDNESS_PROMPT_VERSION = "groundedness-v4"   # v4: the judge answers by claim number
+GROUNDEDNESS_PROMPT_VERSION = "groundedness-v5"   # v5: statements about the sources aren't claims
 
 
 def simplify(text: str) -> str:
@@ -151,6 +179,23 @@ def simplify(text: str) -> str:
 def split_claims(text: str, model: str) -> list[str]:
     """Ask the judge to split a text into short factual claims."""
     return judge.ask(SPLIT_PROMPT.format(answer=text), CLAIMS_SHAPE, model)["claims"]
+
+
+# "Passage 2", "documents 1 and 3": the number names a source, it isn't a figure to check.
+SOURCE_NUMBER = re.compile(r"\b(?:passage|document|source|result|page)s?\s+\d+(?:\s*(?:,|&|and)\s*\d+)*", re.IGNORECASE)
+
+
+def states_a_figure(claim: str) -> bool:
+    return any(character.isdigit() for character in SOURCE_NUMBER.sub("", claim))
+
+
+def split_grounded_claims(text: str, model: str) -> list[str]:
+    """Split a text into claims and drop the ones that only describe the sources.
+
+    A claim with a figure is always kept, whatever its label: "Document 2 gives a price of $15" can be wrong.
+    """
+    labelled = judge.ask(GROUNDED_SPLIT_PROMPT.format(answer=text), LABELLED_CLAIMS_SHAPE, model)["claims"]
+    return [c["claim"] for c in labelled if c["kind"] == "fact" or states_a_figure(c["claim"])]
 
 
 def already_in_context(output: Any, context: list[str]) -> bool:
@@ -260,7 +305,7 @@ def claims_supported(run: Run, metric: Metric) -> Outcome:
     """groundedness = claims supported by the sources ÷ total claims (RAGAS faithfulness).
 
     Sources = context plus tool and retrieval results (see sources_for).
-    1. The judge splits the answer into claims.
+    1. The judge splits the answer into claims, leaving out statements about the sources themselves.
     2. The judge checks each claim against the sources: supported, contradicted or not mentioned,
        quoting the sentence it used.
     3. We check each quote really is in the sources, so the judge can't make up a source.
@@ -270,7 +315,7 @@ def claims_supported(run: Run, metric: Metric) -> Outcome:
         return Outcome(skipped_reason="the run has no sources to check the answer against (no context or tool results)")
 
     def judged(model: str):
-        claims = split_claims(run.output, model)
+        claims = split_grounded_claims(run.output, model)
         return check_claims(claims, sources, model) if claims else None
 
     try:

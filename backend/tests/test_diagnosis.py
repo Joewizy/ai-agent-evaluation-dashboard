@@ -7,6 +7,7 @@ from app import judge
 from app.diagnose import diagnose
 from app.evaluate import evaluate
 from app.schemas import Diagnosis, Explanation, Observation, Run
+from tests.conftest import split_reply
 
 NOW = datetime.now(timezone.utc)
 
@@ -58,7 +59,7 @@ def test_judge_down_is_not_a_pass(monkeypatch):
 def test_judge_returning_nothing_is_insufficient_evidence(monkeypatch):
     """Nothing failed and nothing explains it: the judge answered, but with no verdicts."""
     def empty(prompt, shape, model=None):
-        return {"claims": ["It costs €10."]} if "claims" in shape["properties"] else {"verdicts": []}
+        return split_reply(["It costs €10."], shape) if "claims" in shape["properties"] else {"verdicts": []}
     monkeypatch.setattr(judge, "ask", empty)
 
     diagnosis = diagnosis_for(context=["Fee policy: card replacement €10."])

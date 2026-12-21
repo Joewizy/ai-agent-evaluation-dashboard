@@ -82,7 +82,7 @@ Some metrics need a model to read the answer, for example to check that each cla
 
 ### How good is the Grounded check?
 
-On 200 human-labelled answers from RAGTruth, using the same local judge for both tools, it caught **85%** of hallucinated answers against **58%** for DeepEval's faithfulness metric (answer F1 67% vs 50%, on the 183 answers both finished). It also flagged 43% of clean answers, which is the main thing to fix. Method, full results and limits: [eval/ragtruth](eval/ragtruth/README.md).
+On 200 human-labelled answers from RAGTruth, using the same local judge for both tools, it caught **85%** of hallucinated answers against **58%** for DeepEval's faithfulness metric (answer F1 67% vs 50%, on the 183 answers both finished). It also flagged 43% of clean answers, which is the main thing to fix. A first fix is in (statements about the sources are no longer scored as claims) but these numbers were measured before it. Method, full results and limits: [eval/ragtruth](eval/ragtruth/README.md).
 
 ### Adding a metric
 

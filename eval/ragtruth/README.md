@@ -135,6 +135,11 @@ We read all 52 clean answers it flagged (out of 118) and sorted them by cause:
 About half come from our own rule that anything not in the passages gets flagged. The other half are judge errors.
 The easiest fix is row two: don't extract sentences about the passages as claims.
 
+**That fix is now in the checker (prompt `groundedness-v5`), but every number on this page was measured before it, on
+`groundedness-v4`.** The judge labels each claim as a fact or a statement about the sources, and code drops the second
+kind unless it contains a figure. We found the fix by reading this sample, so it needs a fresh sample to measure it fairly.
+One known cost: a false "the passages don't mention X" is no longer flagged.
+
 ## What this doesn't tell you
 
 - **One dataset.** Web passages and 2023-era models. A business's own documents may behave differently.

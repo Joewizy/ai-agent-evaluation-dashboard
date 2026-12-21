@@ -3,6 +3,13 @@ import pytest
 from app import judge
 
 
+def split_reply(claims, shape):
+    """A fake judge's reply to a split call. Grounded asks for labelled claims, Correct answer for plain ones."""
+    if shape["properties"]["claims"]["items"]["type"] == "object":
+        return {"claims": [c if isinstance(c, dict) else {"claim": c, "kind": "fact"} for c in claims]}
+    return {"claims": list(claims)}
+
+
 @pytest.fixture(autouse=True)
 def no_real_judge(monkeypatch):
     """Tests never call Ollama. By default the fake judge finds no claims, so groundedness is skipped.

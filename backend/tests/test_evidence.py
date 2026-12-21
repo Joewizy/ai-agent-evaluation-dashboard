@@ -6,6 +6,7 @@ from app import judge
 from app.diagnose import diagnose
 from app.evaluate import evaluate
 from app.schemas import Run
+from tests.conftest import split_reply
 
 PRICES = "Grok Premium costs $8 per month."
 
@@ -41,7 +42,7 @@ def fake_judge(monkeypatch, sources=(), answer_key=(), answer=(), key_facts=(), 
 
     def ask(prompt, shape, model=None):
         if "claims" in shape["properties"]:
-            return {"claims": list(claims if f"Answer: {CLAIM}" in prompt else key_claims)}
+            return split_reply(claims if f"Answer: {CLAIM}" in prompt else key_claims, shape)
         if "Sources:\n" in prompt:
             checking_key_facts = any(fact in prompt.split("Claims:")[1] for fact in key_claims)
             return {"verdicts": numbered(key_facts if checking_key_facts else sources)}

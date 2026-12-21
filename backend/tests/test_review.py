@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from app import judge, storage
 from app.main import app
 from app.schemas import RunIn
+from tests.conftest import split_reply
 from tests.test_evidence import numbered, verdict
 
 client = TestClient(app)
@@ -34,7 +35,7 @@ def use_temp_database(tmp_path, monkeypatch):
 def judge_says_contradicted(monkeypatch):
     def ask(prompt, shape, model=None):
         if "claims" in shape["properties"]:
-            return {"claims": [CLAIM]}
+            return split_reply([CLAIM], shape)
         return {"verdicts": numbered([verdict(CLAIM, "contradicted", FEES, "The sources say €10.")])}
 
     monkeypatch.setattr(judge, "ask", ask)
