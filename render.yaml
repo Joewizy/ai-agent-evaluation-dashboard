@@ -14,3 +14,5 @@ services:
         sync: false   # set in the Render dashboard
       - key: EVAL_DB_PATH
         value: evals.db
+      - key: EVAL_SAMPLE_DATA
+        value: "1"    # the free plan wipes the database on restart; start with sample runs instead of an empty page

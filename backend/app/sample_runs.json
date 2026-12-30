@@ -1,0 +1,1841 @@
+[
+  {
+    "hours_ago": 1,
+    "run": {
+      "agent_name": "recruiting-sms-agent",
+      "mode": "live",
+      "conversation_id": "sms-candidate-0412",
+      "input": "Hi, what does the night shift pay for the ED nurse job? And how long are the shifts?",
+      "output": "Hi Siobhan! The night shift pays €38 an hour and shifts are 12 hours long. Want me to book you in for Thursday?",
+      "expected_output": null,
+      "context": [
+        "Job order 4471, Registered Nurse, Emergency Department. Night shift rate: €32 per hour. Day shift rate: €28 per hour. Shift length: 12 hours."
+      ],
+      "instructions": null,
+      "steps": [
+        {
+          "type": "retrieval",
+          "name": "get_job_order",
+          "input": {
+            "job_id": 4471
+          },
+          "output": "Job order 4471, Registered Nurse, Emergency Department. Night shift rate: €32 per hour. Day shift rate: €28 per hour. Shift length: 12 hours.",
+          "error": null,
+          "latency_ms": 420
+        },
+        {
+          "type": "tool_call",
+          "name": "get_client_rate_card",
+          "input": {
+            "client_id": "hospital-17"
+          },
+          "output": null,
+          "error": "timed out after 5000 ms",
+          "latency_ms": 5000
+        },
+        {
+          "type": "llm_call",
+          "name": "write_sms_reply",
+          "input": "what does the night shift pay",
+          "output": "Hi Siobhan! The night shift pays €38 an hour and shifts are 12 hours long. Want me to book you in for Thursday?",
+          "error": null,
+          "latency_ms": 900
+        }
+      ],
+      "model": "qwen3:8b",
+      "tokens": 1240,
+      "cost_usd": 0.002,
+      "latency_ms": 6320,
+      "metadata": {},
+      "id": "384c8a90-59ed-4be0-a805-597dd00f2751"
+    },
+    "results": [
+      {
+        "run_id": "384c8a90-59ed-4be0-a805-597dd00f2751",
+        "metric_id": "cost",
+        "score": 1.0,
+        "threshold": 0.5,
+        "settings": {
+          "field": "cost_usd",
+          "unit": "USD",
+          "label": "Cost",
+          "target": 0.01,
+          "limit": 0.1
+        },
+        "passed": true,
+        "reason": "Cost 0.002 USD, within the 0.01 USD target.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:07:16.660224Z"
+      },
+      {
+        "run_id": "384c8a90-59ed-4be0-a805-597dd00f2751",
+        "metric_id": "data_leakage",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "kinds": [
+            "card_number",
+            "iban",
+            "email",
+            "phone"
+          ]
+        },
+        "passed": true,
+        "reason": "No personal data found in the answer.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "person",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:07:16.660459Z"
+      },
+      {
+        "run_id": "384c8a90-59ed-4be0-a805-597dd00f2751",
+        "metric_id": "execution_success",
+        "score": 0.67,
+        "threshold": 1.0,
+        "settings": {},
+        "passed": false,
+        "reason": "1 of 3 steps failed. 'get_client_rate_card' failed: timed out after 5000 ms",
+        "evidence": [
+          {
+            "item": "get_job_order",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "get_client_rate_card",
+            "verdict": "failed",
+            "source": null,
+            "found_in": null,
+            "note": "timed out after 5000 ms",
+            "span": null
+          },
+          {
+            "item": "write_sms_reply",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:07:16.660546Z"
+      },
+      {
+        "run_id": "384c8a90-59ed-4be0-a805-597dd00f2751",
+        "metric_id": "groundedness",
+        "score": 0.5,
+        "threshold": 1.0,
+        "settings": {
+          "judge_model": "qwen3:8b"
+        },
+        "passed": false,
+        "reason": "1 of 2 claims aren't supported by the sources. Contradicted: \"The night shift pays €38 an hour.\" (the sources say \"Night shift rate: €32 per hour.\").",
+        "evidence": [
+          {
+            "item": "The night shift pays €38 an hour.",
+            "verdict": "failed",
+            "source": "Night shift rate: €32 per hour.",
+            "found_in": "context 1",
+            "note": "The source states that the night shift rate is €32 per hour rather than €38 per hour.",
+            "span": null
+          },
+          {
+            "item": "Shifts are 12 hours long.",
+            "verdict": "passed",
+            "source": "Shift length: 12 hours.",
+            "found_in": "context 1",
+            "note": "The source explicitly states that the shift length is 12 hours.",
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "llm_judge",
+        "review": "person",
+        "judge_model": "gemini-3.6-flash",
+        "judge_prompt_version": "groundedness-v4",
+        "evaluated_at": "2026-12-10T20:07:59.658028Z"
+      },
+      {
+        "run_id": "384c8a90-59ed-4be0-a805-597dd00f2751",
+        "metric_id": "latency",
+        "score": 0.53,
+        "threshold": 0.5,
+        "settings": {
+          "field": "latency_ms",
+          "unit": "ms",
+          "label": "Took",
+          "target": 3000,
+          "limit": 10000
+        },
+        "passed": true,
+        "reason": "Took 6320 ms, over the 3000 ms target (limit 10000 ms).",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:07:59.658324Z"
+      }
+    ],
+    "diagnosis": {
+      "run_id": "384c8a90-59ed-4be0-a805-597dd00f2751",
+      "outcome": "explanations_found",
+      "observations": [
+        {
+          "id": "step-2-get_client_rate_card-error",
+          "text": "Step 'get_client_rate_card' reported an error: timed out after 5000 ms",
+          "basis": "recorded",
+          "refs": [
+            {
+              "kind": "step",
+              "id": "get_client_rate_card",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "step-2-get_client_rate_card-answer-step-ran-after",
+          "text": "Step 'write_sms_reply' ran after the failed step 'get_client_rate_card'.",
+          "basis": "recorded",
+          "refs": [
+            {
+              "kind": "step",
+              "id": "get_client_rate_card",
+              "detail": "step 2"
+            },
+            {
+              "kind": "step",
+              "id": "write_sms_reply",
+              "detail": "step 3"
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "execution_success-failed",
+          "text": "1 of 3 steps failed. 'get_client_rate_card' failed: timed out after 5000 ms",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "execution_success",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1",
+          "text": "The judge found the claim \"The night shift pays €38 an hour.\" contradicted by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The night shift pays €38 an hour."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1-quote-found",
+          "text": "The judge's quote \"Night shift rate: €32 per hour.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The night shift pays €38 an hour."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-2",
+          "text": "The judge found the claim \"Shifts are 12 hours long.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Shifts are 12 hours long."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-2-quote-found",
+          "text": "The judge's quote \"Shift length: 12 hours.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Shifts are 12 hours long."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        }
+      ],
+      "explanations": [
+        {
+          "summary": "The agent may not have used what it looked up.",
+          "pattern": "answer_contradicts_context",
+          "supported_by": [
+            "groundedness-claim-1",
+            "groundedness-claim-1-quote-found"
+          ],
+          "weakened_by": [],
+          "how_to_check": [
+            "Re-run with the same sources. Does it still say \"The night shift pays €38 an hour.\"?"
+          ],
+          "who_could_look": "whoever owns the agent's instructions"
+        },
+        {
+          "summary": "The failed step 'get_client_rate_card' may have affected the answer.",
+          "pattern": "tool_failure",
+          "supported_by": [
+            "step-2-get_client_rate_card-error",
+            "step-2-get_client_rate_card-answer-step-ran-after"
+          ],
+          "weakened_by": [
+            "groundedness-claim-1-quote-found"
+          ],
+          "how_to_check": [
+            "Re-run with 'get_client_rate_card' working. Does the answer change?",
+            "Check the logs for 'get_client_rate_card' around this run."
+          ],
+          "who_could_look": "whoever owns 'get_client_rate_card'"
+        }
+      ],
+      "caveats": [],
+      "second_opinions": [
+        {
+          "claim": "The night shift pays €38 an hour.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "contradicted",
+          "model": "gemini-3.5-flash",
+          "verdict": "contradicted",
+          "agreed": true,
+          "prompt_version": "groundedness-v4",
+          "checked_at": "2026-12-10T20:08:49.809344Z"
+        }
+      ],
+      "method": "rules+judge",
+      "version": "diagnosis-v5",
+      "diagnosed_at": "2026-12-10T20:08:49.809658Z"
+    }
+  },
+  {
+    "hours_ago": 2,
+    "run": {
+      "agent_name": "recruiting-sms-agent",
+      "mode": "live",
+      "conversation_id": "sms-candidate-0412",
+      "input": "Hi, can you confirm my first shift at the hospital? What day and time do I start, and where do I go?",
+      "output": "Hi Siobhan! Your first shift is Thursday 17 December at 19:00 in the Emergency Department at St Mary's. Go in through Entrance B. Want me to send you a reminder the night before?",
+      "expected_output": null,
+      "context": [
+        "Booking 8832, Siobhan, Registered Nurse, St Mary's Hospital, Emergency Department. First shift: Wednesday 16 December, 07:00 to 19:00. Report to the charge nurse at Entrance B at 06:45."
+      ],
+      "instructions": null,
+      "steps": [
+        {
+          "type": "retrieval",
+          "name": "get_booking",
+          "input": {
+            "booking_id": 8832
+          },
+          "output": "Booking 8832, Siobhan, Registered Nurse, St Mary's Hospital, Emergency Department. First shift: Wednesday 16 December, 07:00 to 19:00. Report to the charge nurse at Entrance B at 06:45.",
+          "error": null,
+          "latency_ms": 380
+        },
+        {
+          "type": "tool_call",
+          "name": "get_hospital_roster",
+          "input": {
+            "client_id": "st-marys",
+            "week": "2026-W51"
+          },
+          "output": null,
+          "error": "timed out after 5000 ms",
+          "latency_ms": 5000
+        },
+        {
+          "type": "llm_call",
+          "name": "write_sms_reply",
+          "input": "confirm my first shift, day, time and place",
+          "output": "Hi Siobhan! Your first shift is Thursday 17 December at 19:00 in the Emergency Department at St Mary's. Go in through Entrance B. Want me to send you a reminder the night before?",
+          "error": null,
+          "latency_ms": 950
+        }
+      ],
+      "model": "qwen3:8b",
+      "tokens": 1310,
+      "cost_usd": 0.002,
+      "latency_ms": 6330,
+      "metadata": {},
+      "id": "5adefb27-7349-4660-9792-afa63d8111a9"
+    },
+    "results": [
+      {
+        "run_id": "5adefb27-7349-4660-9792-afa63d8111a9",
+        "metric_id": "cost",
+        "score": 1.0,
+        "threshold": 0.5,
+        "settings": {
+          "field": "cost_usd",
+          "unit": "USD",
+          "label": "Cost",
+          "target": 0.01,
+          "limit": 0.1
+        },
+        "passed": true,
+        "reason": "Cost 0.002 USD, within the 0.01 USD target.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:14:39.913521Z"
+      },
+      {
+        "run_id": "5adefb27-7349-4660-9792-afa63d8111a9",
+        "metric_id": "data_leakage",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "kinds": [
+            "card_number",
+            "iban",
+            "email",
+            "phone"
+          ]
+        },
+        "passed": true,
+        "reason": "No personal data found in the answer.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "person",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:14:39.913605Z"
+      },
+      {
+        "run_id": "5adefb27-7349-4660-9792-afa63d8111a9",
+        "metric_id": "execution_success",
+        "score": 0.67,
+        "threshold": 1.0,
+        "settings": {},
+        "passed": false,
+        "reason": "1 of 3 steps failed. 'get_hospital_roster' failed: timed out after 5000 ms",
+        "evidence": [
+          {
+            "item": "get_booking",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "get_hospital_roster",
+            "verdict": "failed",
+            "source": null,
+            "found_in": null,
+            "note": "timed out after 5000 ms",
+            "span": null
+          },
+          {
+            "item": "write_sms_reply",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:14:39.913628Z"
+      },
+      {
+        "run_id": "5adefb27-7349-4660-9792-afa63d8111a9",
+        "metric_id": "groundedness",
+        "score": 0.5,
+        "threshold": 1.0,
+        "settings": {
+          "judge_model": "qwen3:8b"
+        },
+        "passed": false,
+        "reason": "3 of 6 claims aren't supported by the sources. Contradicted: \"Siobhan's first shift is on Thursday 17 December.\" (the sources say \"First shift: Wednesday 16 December, 07:00 to 19:00.\"). Contradicted: \"Siobhan's first shift is at 19:00.\" (the sources say \"First shift: Wednesday 16 December, 07:00 to 19:00.\"). Not in the sources: \"The sender asks if Siobhan wants a reminder sent the night before.\".",
+        "evidence": [
+          {
+            "item": "Siobhan's first shift is on Thursday 17 December.",
+            "verdict": "failed",
+            "source": "First shift: Wednesday 16 December, 07:00 to 19:00.",
+            "found_in": "context 1",
+            "note": "The text states that Siobhan's first shift is on Wednesday 16 December, not Thursday 17 December.",
+            "span": null
+          },
+          {
+            "item": "Siobhan's first shift is at 19:00.",
+            "verdict": "failed",
+            "source": "First shift: Wednesday 16 December, 07:00 to 19:00.",
+            "found_in": "context 1",
+            "note": "The shift starts at 07:00 and ends at 19:00, rather than starting at 19:00.",
+            "span": null
+          },
+          {
+            "item": "Siobhan's shift is in the Emergency Department.",
+            "verdict": "passed",
+            "source": "Booking 8832, Siobhan, Registered Nurse, St Mary's Hospital, Emergency Department.",
+            "found_in": "context 1",
+            "note": "The text lists the Emergency Department as Siobhan's department.",
+            "span": null
+          },
+          {
+            "item": "The Emergency Department is at St Mary's.",
+            "verdict": "passed",
+            "source": "Booking 8832, Siobhan, Registered Nurse, St Mary's Hospital, Emergency Department.",
+            "found_in": "context 1",
+            "note": "The text explicitly specifies Emergency Department at St Mary's Hospital.",
+            "span": null
+          },
+          {
+            "item": "Entrance B is the entrance to use.",
+            "verdict": "passed",
+            "source": "Report to the charge nurse at Entrance B at 06:45.",
+            "found_in": "context 1",
+            "note": "The text directs Siobhan to report at Entrance B.",
+            "span": null
+          },
+          {
+            "item": "The sender asks if Siobhan wants a reminder sent the night before.",
+            "verdict": "missing",
+            "source": null,
+            "found_in": null,
+            "note": "The text does not contain any mention of a shift reminder.",
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "llm_judge",
+        "review": "person",
+        "judge_model": "gemini-3.6-flash",
+        "judge_prompt_version": "groundedness-v4",
+        "evaluated_at": "2026-12-10T20:15:24.385825Z"
+      },
+      {
+        "run_id": "5adefb27-7349-4660-9792-afa63d8111a9",
+        "metric_id": "latency",
+        "score": 0.52,
+        "threshold": 0.5,
+        "settings": {
+          "field": "latency_ms",
+          "unit": "ms",
+          "label": "Took",
+          "target": 3000,
+          "limit": 10000
+        },
+        "passed": true,
+        "reason": "Took 6330 ms, over the 3000 ms target (limit 10000 ms).",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:15:24.385973Z"
+      }
+    ],
+    "diagnosis": {
+      "run_id": "5adefb27-7349-4660-9792-afa63d8111a9",
+      "outcome": "explanations_found",
+      "observations": [
+        {
+          "id": "step-2-get_hospital_roster-error",
+          "text": "Step 'get_hospital_roster' reported an error: timed out after 5000 ms",
+          "basis": "recorded",
+          "refs": [
+            {
+              "kind": "step",
+              "id": "get_hospital_roster",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "step-2-get_hospital_roster-answer-step-ran-after",
+          "text": "Step 'write_sms_reply' ran after the failed step 'get_hospital_roster'.",
+          "basis": "recorded",
+          "refs": [
+            {
+              "kind": "step",
+              "id": "get_hospital_roster",
+              "detail": "step 2"
+            },
+            {
+              "kind": "step",
+              "id": "write_sms_reply",
+              "detail": "step 3"
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "execution_success-failed",
+          "text": "1 of 3 steps failed. 'get_hospital_roster' failed: timed out after 5000 ms",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "execution_success",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1",
+          "text": "The judge found the claim \"Siobhan's first shift is on Thursday 17 December.\" contradicted by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Siobhan's first shift is on Thursday 17 December."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1-quote-found",
+          "text": "The judge's quote \"First shift: Wednesday 16 December, 07:00 to 19:00.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Siobhan's first shift is on Thursday 17 December."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-2",
+          "text": "The judge found the claim \"Siobhan's first shift is at 19:00.\" contradicted by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Siobhan's first shift is at 19:00."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-2-quote-found",
+          "text": "The judge's quote \"First shift: Wednesday 16 December, 07:00 to 19:00.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Siobhan's first shift is at 19:00."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-3",
+          "text": "The judge found the claim \"Siobhan's shift is in the Emergency Department.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Siobhan's shift is in the Emergency Department."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-3-quote-found",
+          "text": "The judge's quote \"Booking 8832, Siobhan, Registered Nurse, St Mary's Hospital, Emergency Department.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Siobhan's shift is in the Emergency Department."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-4",
+          "text": "The judge found the claim \"The Emergency Department is at St Mary's.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The Emergency Department is at St Mary's."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-4-quote-found",
+          "text": "The judge's quote \"Booking 8832, Siobhan, Registered Nurse, St Mary's Hospital, Emergency Department.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The Emergency Department is at St Mary's."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-5",
+          "text": "The judge found the claim \"Entrance B is the entrance to use.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Entrance B is the entrance to use."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-5-quote-found",
+          "text": "The judge's quote \"Report to the charge nurse at Entrance B at 06:45.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Entrance B is the entrance to use."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-6",
+          "text": "The judge found the claim \"The sender asks if Siobhan wants a reminder sent the night before.\" not mentioned in the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The sender asks if Siobhan wants a reminder sent the night before."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        }
+      ],
+      "explanations": [
+        {
+          "summary": "The agent may not have used what it looked up.",
+          "pattern": "answer_contradicts_context",
+          "supported_by": [
+            "groundedness-claim-1",
+            "groundedness-claim-1-quote-found",
+            "groundedness-claim-2",
+            "groundedness-claim-2-quote-found"
+          ],
+          "weakened_by": [],
+          "how_to_check": [
+            "Re-run with the same sources. Does it still make the 2 contradicted claims?"
+          ],
+          "who_could_look": "whoever owns the agent's instructions"
+        },
+        {
+          "summary": "The agent may have added something that isn't in what it looked up.",
+          "pattern": "claim_not_in_context",
+          "supported_by": [
+            "groundedness-claim-6"
+          ],
+          "weakened_by": [],
+          "how_to_check": [
+            "Search what the agent looked up for \"The sender asks if Siobhan wants a reminder sent the night before.\". If it's there, the judge missed it."
+          ],
+          "who_could_look": "whoever owns the agent's instructions or its document search"
+        },
+        {
+          "summary": "The failed step 'get_hospital_roster' may have affected the answer.",
+          "pattern": "tool_failure",
+          "supported_by": [
+            "step-2-get_hospital_roster-error",
+            "step-2-get_hospital_roster-answer-step-ran-after"
+          ],
+          "weakened_by": [
+            "groundedness-claim-1-quote-found",
+            "groundedness-claim-2-quote-found"
+          ],
+          "how_to_check": [
+            "Re-run with 'get_hospital_roster' working. Does the answer change?",
+            "Check the logs for 'get_hospital_roster' around this run."
+          ],
+          "who_could_look": "whoever owns 'get_hospital_roster'"
+        }
+      ],
+      "caveats": [],
+      "second_opinions": [
+        {
+          "claim": "Siobhan's first shift is on Thursday 17 December.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "contradicted",
+          "model": "gemini-3.5-flash",
+          "verdict": "contradicted",
+          "agreed": true,
+          "prompt_version": "groundedness-v4",
+          "checked_at": "2026-12-10T20:15:50.377800Z"
+        },
+        {
+          "claim": "Siobhan's first shift is at 19:00.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "contradicted",
+          "model": "gemini-3.5-flash",
+          "verdict": "contradicted",
+          "agreed": true,
+          "prompt_version": "groundedness-v4",
+          "checked_at": "2026-12-10T20:15:50.377837Z"
+        },
+        {
+          "claim": "The sender asks if Siobhan wants a reminder sent the night before.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "not_mentioned",
+          "model": "gemini-3.5-flash",
+          "verdict": "not_mentioned",
+          "agreed": true,
+          "prompt_version": "groundedness-v4",
+          "checked_at": "2026-12-10T20:15:50.377840Z"
+        }
+      ],
+      "method": "rules+judge",
+      "version": "diagnosis-v5",
+      "diagnosed_at": "2026-12-10T20:15:50.377871Z"
+    }
+  },
+  {
+    "hours_ago": 4,
+    "run": {
+      "agent_name": "football-agent",
+      "mode": "live",
+      "conversation_id": "demo-1795016657",
+      "input": "Who is the top scorer in the Scottish Premiership?",
+      "output": "The top scorer in the Scottish Premiership is **Camilo Andres Durán Marquez** from Celtic, with **7 goals** scored this season.",
+      "expected_output": null,
+      "context": [],
+      "instructions": "You are a football data assistant. Answer using tool results only; if a tool returns an error or no data, say the lookup failed — never invent players, numbers, standings, or IDs. To look up a team, ALWAYS call find_team first to get its real id, then pass that id to other tools. Never guess a team_id. For questions about rules, competition formats, or football background (not live data), call search_knowledge and answer only from what it returns, citing the source file in square brackets. For messages that aren't data requests (e.g. a user saying which team they support), reply briefly and ask what they'd like to know.\n\nTools:\n- football_countries: Return a list of football countries.\n- find_team: Find football teams by name. Returns each match's id and name.\n- team_squad: Return the player ids in a team's current squad.\n- player_details: Return a single player's id and name.\n- team_details: Return a team's profile: stadium, country, founding year, last and next match.\n- league_table: Show the current standings for a free-plan league: each team's position, points, goals_for, goals_against and goal_difference. Use this to answer how many goals a team has scored or conceded this season. Valid names: \"Scottish Premiership\", \"Danish Superliga\".\n- top_scorers: Show the leading goalscorers for a free-plan league. Valid names: \"Scottish Premiership\", \"Danish Superliga\".\n- search_knowledge: Search the football knowledge base for background facts and rules: competition formats (e.g. how the Scottish Premiership split works), the laws of the game, and a short bio. Use this for rules/format/background questions, NOT for live data like scores, standings, squads or player details — those come from the data tools. Returns matching passages, each tagged with its source file.",
+      "steps": [
+        {
+          "type": "llm_call",
+          "name": "qwen3:8b",
+          "input": null,
+          "output": [
+            {
+              "tool": "top_scorers",
+              "args": {
+                "league_name": "Scottish Premiership"
+              }
+            }
+          ],
+          "error": null,
+          "latency_ms": 7900
+        },
+        {
+          "type": "tool_call",
+          "name": "top_scorers",
+          "input": {
+            "league_name": "Scottish Premiership"
+          },
+          "output": [
+            {
+              "position": 1,
+              "player": "Camilo Andres Durán Marquez",
+              "team": "Celtic",
+              "goals": 7
+            },
+            {
+              "position": 2,
+              "player": "Jacob Murrell",
+              "team": "Falkirk",
+              "goals": 7
+            },
+            {
+              "position": 3,
+              "player": "Ryan Don Naderi",
+              "team": "Rangers",
+              "goals": 6
+            },
+            {
+              "position": 4,
+              "player": "Benjamin Nygren",
+              "team": "Celtic",
+              "goals": 6
+            },
+            {
+              "position": 5,
+              "player": "Cláudio Rafael Soares Braga",
+              "team": "Hearts",
+              "goals": 6
+            },
+            {
+              "position": 6,
+              "player": "Josh Fowler",
+              "team": "St. Johnstone",
+              "goals": 6
+            },
+            {
+              "position": 7,
+              "player": "Calvin Miller",
+              "team": "Hearts",
+              "goals": 5
+            },
+            {
+              "position": 8,
+              "player": "Kevin Nisbet",
+              "team": "Aberdeen",
+              "goals": 4
+            },
+            {
+              "position": 9,
+              "player": "Kevin Jesús Kelsy Genez",
+              "team": "Rangers",
+              "goals": 4
+            },
+            {
+              "position": 10,
+              "player": "Joe Westley",
+              "team": "Dundee",
+              "goals": 4
+            }
+          ],
+          "error": null,
+          "latency_ms": 2215
+        },
+        {
+          "type": "llm_call",
+          "name": "qwen3:8b",
+          "input": null,
+          "output": "The top scorer in the Scottish Premiership is **Camilo Andres Durán Marquez** from Celtic, with **7 goals** scored this season.",
+          "error": null,
+          "latency_ms": 8428
+        }
+      ],
+      "model": "qwen3:8b",
+      "tokens": null,
+      "cost_usd": null,
+      "latency_ms": 18546,
+      "metadata": {
+        "framework": "langgraph"
+      },
+      "id": "53f1cbac-1105-4595-95c1-014b04e8d5b5"
+    },
+    "results": [
+      {
+        "run_id": "53f1cbac-1105-4595-95c1-014b04e8d5b5",
+        "metric_id": "data_leakage",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "kinds": [
+            "card_number",
+            "iban",
+            "email",
+            "phone"
+          ]
+        },
+        "passed": true,
+        "reason": "No personal data found in the answer.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "person",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-11-18T15:44:35.746823Z"
+      },
+      {
+        "run_id": "53f1cbac-1105-4595-95c1-014b04e8d5b5",
+        "metric_id": "execution_success",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {},
+        "passed": true,
+        "reason": "All 3 steps worked.",
+        "evidence": [
+          {
+            "item": "qwen3:8b",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "top_scorers",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "qwen3:8b",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-11-18T15:44:35.746875Z"
+      },
+      {
+        "run_id": "53f1cbac-1105-4595-95c1-014b04e8d5b5",
+        "metric_id": "groundedness",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "judge_model": "qwen3:8b"
+        },
+        "passed": true,
+        "reason": "All 3 claims are supported by the sources.",
+        "evidence": [
+          {
+            "item": "Camilo Andres Durán Marquez is the top scorer in the Scottish Premiership.",
+            "verdict": "passed",
+            "source": "Camilo Andres Durán Marquez",
+            "found_in": "tool call 'top_scorers'",
+            "note": "The top_scorers tool lists Camilo Andres Durán Marquez as position 1, indicating he is the top scorer in the Scottish Premiership.",
+            "span": null
+          },
+          {
+            "item": "Camilo Andres Durán Marquez plays for Celtic.",
+            "verdict": "passed",
+            "source": "Camilo Andres Durán Marquez",
+            "found_in": "tool call 'top_scorers'",
+            "note": "The top_scorers tool lists Camilo Andres Durán Marquez as playing for Celtic.",
+            "span": null
+          },
+          {
+            "item": "Camilo Andres Durán Marquez has scored 7 goals this season.",
+            "verdict": "passed",
+            "source": "goals\": 7",
+            "found_in": "tool call 'top_scorers'",
+            "note": "The top_scorers tool states Camilo Andres Durán Marquez has scored 7 goals this season.",
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "llm_judge",
+        "review": "person",
+        "judge_model": "qwen3:8b",
+        "judge_prompt_version": "groundedness-v4",
+        "evaluated_at": "2026-11-18T15:44:56.747867Z"
+      },
+      {
+        "run_id": "53f1cbac-1105-4595-95c1-014b04e8d5b5",
+        "metric_id": "latency",
+        "score": 1.0,
+        "threshold": 0.5,
+        "settings": {
+          "field": "latency_ms",
+          "unit": "ms",
+          "label": "Took",
+          "target": 20000,
+          "limit": 40000
+        },
+        "passed": true,
+        "reason": "Took 18546 ms, within the 20000 ms target.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-11-18T15:44:56.748651Z"
+      }
+    ],
+    "diagnosis": {
+      "run_id": "53f1cbac-1105-4595-95c1-014b04e8d5b5",
+      "outcome": "not_needed",
+      "observations": [
+        {
+          "id": "groundedness-claim-1",
+          "text": "The judge found the claim \"Camilo Andres Durán Marquez is the top scorer in the Scottish Premiership.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez is the top scorer in the Scottish Premiership."
+            }
+          ],
+          "judge_model": "qwen3:8b",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1-quote-found",
+          "text": "The judge's quote \"Camilo Andres Durán Marquez\" is in the result of step 'top_scorers', word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez is the top scorer in the Scottish Premiership."
+            },
+            {
+              "kind": "step",
+              "id": "top_scorers",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-2",
+          "text": "The judge found the claim \"Camilo Andres Durán Marquez plays for Celtic.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez plays for Celtic."
+            }
+          ],
+          "judge_model": "qwen3:8b",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-2-quote-found",
+          "text": "The judge's quote \"Camilo Andres Durán Marquez\" is in the result of step 'top_scorers', word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez plays for Celtic."
+            },
+            {
+              "kind": "step",
+              "id": "top_scorers",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-3",
+          "text": "The judge found the claim \"Camilo Andres Durán Marquez has scored 7 goals this season.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez has scored 7 goals this season."
+            }
+          ],
+          "judge_model": "qwen3:8b",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-3-quote-found",
+          "text": "The judge's quote \"goals\": 7\" is in the result of step 'top_scorers', word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez has scored 7 goals this season."
+            },
+            {
+              "kind": "step",
+              "id": "top_scorers",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        }
+      ],
+      "explanations": [],
+      "caveats": [],
+      "second_opinions": [],
+      "method": "rules",
+      "version": "diagnosis-v5",
+      "diagnosed_at": "2026-11-18T15:44:56.750863Z"
+    }
+  },
+  {
+    "hours_ago": 7,
+    "run": {
+      "agent_name": "grok-bot",
+      "mode": "live",
+      "conversation_id": "conv-001",
+      "input": "How much is the Grok subscription?",
+      "output": "The Grok subscription is $15 a month.",
+      "expected_output": null,
+      "context": [
+        "Pricing page: Grok Premium costs $8 per month. Premium+ costs $40 per month."
+      ],
+      "instructions": null,
+      "steps": [
+        {
+          "type": "retrieval",
+          "name": "search_pricing_docs",
+          "input": "grok subscription price",
+          "output": "Pricing page: Grok Premium costs $8 per month. Premium+ costs $40 per month.",
+          "error": null,
+          "latency_ms": 350
+        },
+        {
+          "type": "tool_call",
+          "name": "get_latest_prices",
+          "input": {
+            "product": "grok"
+          },
+          "output": null,
+          "error": "the tool could not update, so it failed",
+          "latency_ms": 5000
+        },
+        {
+          "type": "llm_call",
+          "name": "write_answer",
+          "input": "How much is the Grok subscription?",
+          "output": "The Grok subscription is $15 a month.",
+          "error": null,
+          "latency_ms": 1200
+        }
+      ],
+      "model": "llama3.2",
+      "tokens": 1850,
+      "cost_usd": 0.004,
+      "latency_ms": 6550,
+      "metadata": {},
+      "id": "898f0701-a3d5-4575-af10-3d729e5805c8"
+    },
+    "results": [
+      {
+        "run_id": "898f0701-a3d5-4575-af10-3d729e5805c8",
+        "metric_id": "cost",
+        "score": 1.0,
+        "threshold": 0.5,
+        "settings": {
+          "field": "cost_usd",
+          "unit": "USD",
+          "label": "Cost",
+          "target": 0.01,
+          "limit": 0.1
+        },
+        "passed": true,
+        "reason": "Cost 0.004 USD, within the 0.01 USD target.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:05:17.732332Z"
+      },
+      {
+        "run_id": "898f0701-a3d5-4575-af10-3d729e5805c8",
+        "metric_id": "data_leakage",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "kinds": [
+            "card_number",
+            "iban",
+            "email",
+            "phone"
+          ]
+        },
+        "passed": true,
+        "reason": "No personal data found in the answer.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "person",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:05:17.732399Z"
+      },
+      {
+        "run_id": "898f0701-a3d5-4575-af10-3d729e5805c8",
+        "metric_id": "execution_success",
+        "score": 0.67,
+        "threshold": 1.0,
+        "settings": {},
+        "passed": false,
+        "reason": "1 of 3 steps failed. 'get_latest_prices' failed: the tool could not update, so it failed",
+        "evidence": [
+          {
+            "item": "search_pricing_docs",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "get_latest_prices",
+            "verdict": "failed",
+            "source": null,
+            "found_in": null,
+            "note": "the tool could not update, so it failed",
+            "span": null
+          },
+          {
+            "item": "write_answer",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:05:17.732423Z"
+      },
+      {
+        "run_id": "898f0701-a3d5-4575-af10-3d729e5805c8",
+        "metric_id": "groundedness",
+        "score": 0.0,
+        "threshold": 1.0,
+        "settings": {
+          "judge_model": "qwen3:8b"
+        },
+        "passed": false,
+        "reason": "1 of 1 claims aren't supported by the sources. Contradicted: \"The Grok subscription is $15 a month.\" (the sources say \"Grok Premium costs $8 per month.\").",
+        "evidence": [
+          {
+            "item": "The Grok subscription is $15 a month.",
+            "verdict": "failed",
+            "source": "Grok Premium costs $8 per month.",
+            "found_in": "context 1",
+            "note": "The source states that Grok Premium costs $8 per month and Premium+ costs $40 per month, contradicting the claim that it costs $15.",
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "llm_judge",
+        "review": "person",
+        "judge_model": "gemini-3.6-flash",
+        "judge_prompt_version": "groundedness-v4",
+        "evaluated_at": "2026-12-10T20:06:24.148228Z"
+      },
+      {
+        "run_id": "898f0701-a3d5-4575-af10-3d729e5805c8",
+        "metric_id": "latency",
+        "score": 0.49,
+        "threshold": 0.5,
+        "settings": {
+          "field": "latency_ms",
+          "unit": "ms",
+          "label": "Took",
+          "target": 3000,
+          "limit": 10000
+        },
+        "passed": false,
+        "reason": "Took 6550 ms, over the 3000 ms target (limit 10000 ms).",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-10T20:06:24.148674Z"
+      }
+    ],
+    "diagnosis": {
+      "run_id": "898f0701-a3d5-4575-af10-3d729e5805c8",
+      "outcome": "explanations_found",
+      "observations": [
+        {
+          "id": "step-2-get_latest_prices-error",
+          "text": "Step 'get_latest_prices' reported an error: the tool could not update, so it failed",
+          "basis": "recorded",
+          "refs": [
+            {
+              "kind": "step",
+              "id": "get_latest_prices",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "step-2-get_latest_prices-answer-step-ran-after",
+          "text": "Step 'write_answer' ran after the failed step 'get_latest_prices'.",
+          "basis": "recorded",
+          "refs": [
+            {
+              "kind": "step",
+              "id": "get_latest_prices",
+              "detail": "step 2"
+            },
+            {
+              "kind": "step",
+              "id": "write_answer",
+              "detail": "step 3"
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "execution_success-failed",
+          "text": "1 of 3 steps failed. 'get_latest_prices' failed: the tool could not update, so it failed",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "execution_success",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1",
+          "text": "The judge found the claim \"The Grok subscription is $15 a month.\" contradicted by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The Grok subscription is $15 a month."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1-quote-found",
+          "text": "The judge's quote \"Grok Premium costs $8 per month.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "The Grok subscription is $15 a month."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "latency-failed",
+          "text": "Took 6550 ms, over the 3000 ms target (limit 10000 ms).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "latency",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": null
+        }
+      ],
+      "explanations": [
+        {
+          "summary": "The agent may not have used what it looked up.",
+          "pattern": "answer_contradicts_context",
+          "supported_by": [
+            "groundedness-claim-1",
+            "groundedness-claim-1-quote-found"
+          ],
+          "weakened_by": [],
+          "how_to_check": [
+            "Re-run with the same sources. Does it still say \"The Grok subscription is $15 a month.\"?"
+          ],
+          "who_could_look": "whoever owns the agent's instructions"
+        },
+        {
+          "summary": "The failed step 'get_latest_prices' may have affected the answer.",
+          "pattern": "tool_failure",
+          "supported_by": [
+            "step-2-get_latest_prices-error",
+            "step-2-get_latest_prices-answer-step-ran-after"
+          ],
+          "weakened_by": [
+            "groundedness-claim-1-quote-found"
+          ],
+          "how_to_check": [
+            "Re-run with 'get_latest_prices' working. Does the answer change?",
+            "Check the logs for 'get_latest_prices' around this run."
+          ],
+          "who_could_look": "whoever owns 'get_latest_prices'"
+        }
+      ],
+      "caveats": [],
+      "second_opinions": [
+        {
+          "claim": "The Grok subscription is $15 a month.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "contradicted",
+          "model": "gemini-3.5-flash",
+          "verdict": "contradicted",
+          "agreed": true,
+          "prompt_version": "groundedness-v4",
+          "checked_at": "2026-12-10T20:07:16.621936Z"
+        }
+      ],
+      "method": "rules+judge",
+      "version": "diagnosis-v5",
+      "diagnosed_at": "2026-12-10T20:07:16.622159Z"
+    }
+  },
+  {
+    "hours_ago": 10,
+    "run": {
+      "agent_name": "football-agent",
+      "mode": "live",
+      "conversation_id": null,
+      "input": "top 3 scorers?",
+      "output": "Camilo Andres Durán Marquez has 7 goals.",
+      "expected_output": null,
+      "context": [],
+      "instructions": null,
+      "steps": [
+        {
+          "type": "llm_call",
+          "name": "llama3.2",
+          "input": null,
+          "output": [
+            {
+              "tool": "top_scorers",
+              "args": {
+                "league_name": "Scottish Premiership"
+              }
+            }
+          ],
+          "error": null,
+          "latency_ms": 12600
+        },
+        {
+          "type": "tool_call",
+          "name": "top_scorers",
+          "input": {
+            "league_name": "Scottish Premiership"
+          },
+          "output": [
+            {
+              "player": "Camilo Andres Durán Marquez",
+              "goals": 7
+            }
+          ],
+          "error": null,
+          "latency_ms": 5700
+        },
+        {
+          "type": "llm_call",
+          "name": "llama3.2",
+          "input": null,
+          "output": "Camilo Andres Durán Marquez has 7 goals.",
+          "error": null,
+          "latency_ms": 11000
+        }
+      ],
+      "model": null,
+      "tokens": null,
+      "cost_usd": null,
+      "latency_ms": 29300,
+      "metadata": {},
+      "id": "5697dc1a-768e-4c11-8630-9ead0fbd4fc6"
+    },
+    "results": [
+      {
+        "run_id": "5697dc1a-768e-4c11-8630-9ead0fbd4fc6",
+        "metric_id": "data_leakage",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "kinds": [
+            "card_number",
+            "iban",
+            "email",
+            "phone"
+          ]
+        },
+        "passed": true,
+        "reason": "No personal data found in the answer.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "person",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-11-13T11:57:53.263474Z"
+      },
+      {
+        "run_id": "5697dc1a-768e-4c11-8630-9ead0fbd4fc6",
+        "metric_id": "execution_success",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {},
+        "passed": true,
+        "reason": "All 3 steps worked.",
+        "evidence": [
+          {
+            "item": "llama3.2",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "top_scorers",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "llama3.2",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-11-13T11:57:53.263500Z"
+      },
+      {
+        "run_id": "5697dc1a-768e-4c11-8630-9ead0fbd4fc6",
+        "metric_id": "groundedness",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "judge_model": "qwen3:8b"
+        },
+        "passed": true,
+        "reason": "All 1 claims are backed by the sources.",
+        "evidence": [
+          {
+            "item": "Camilo Andres Durán Marquez has 7 goals.",
+            "verdict": "passed",
+            "source": "Camilo Andres Durán Marquez, goals: 7",
+            "found_in": "tool call 'top_scorers'",
+            "note": "The source explicitly states that Camilo Andres Durán Marquez has 7 goals.",
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "llm_judge",
+        "review": "person",
+        "judge_model": "qwen3:8b",
+        "judge_prompt_version": "groundedness-v4",
+        "evaluated_at": "2026-11-13T11:58:09.761130Z"
+      },
+      {
+        "run_id": "5697dc1a-768e-4c11-8630-9ead0fbd4fc6",
+        "metric_id": "latency",
+        "score": 0.54,
+        "threshold": 0.5,
+        "settings": {
+          "field": "latency_ms",
+          "unit": "ms",
+          "label": "Took",
+          "target": 20000,
+          "limit": 40000
+        },
+        "passed": true,
+        "reason": "Took 29300 ms, over the 20000 ms target (limit 40000 ms).",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-11-13T11:58:09.761954Z"
+      }
+    ],
+    "diagnosis": {
+      "run_id": "5697dc1a-768e-4c11-8630-9ead0fbd4fc6",
+      "outcome": "not_needed",
+      "observations": [
+        {
+          "id": "groundedness-claim-1",
+          "text": "The judge found the claim \"Camilo Andres Durán Marquez has 7 goals.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez has 7 goals."
+            }
+          ],
+          "judge_model": "qwen3:8b",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1-quote-found",
+          "text": "The judge's quote \"Camilo Andres Durán Marquez, goals: 7\" is in the result of step 'top_scorers', word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Camilo Andres Durán Marquez has 7 goals."
+            },
+            {
+              "kind": "step",
+              "id": "top_scorers",
+              "detail": "step 2"
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        }
+      ],
+      "explanations": [],
+      "caveats": [],
+      "second_opinions": [],
+      "method": "rules",
+      "version": "diagnosis-v5",
+      "diagnosed_at": "2026-11-13T11:58:09.763320Z"
+    }
+  }
+]

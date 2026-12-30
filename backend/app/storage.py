@@ -68,12 +68,21 @@ def save_run(run_in: RunIn) -> Run:
         id=str(uuid.uuid4()),
         received_at=datetime.now(timezone.utc),
     )
+    insert_run(run)
+    return run
+
+
+def insert_run(run: Run) -> None:
     with connect() as connection:
         connection.execute(
             "INSERT INTO runs (id, agent_name, mode, received_at, data) VALUES (?, ?, ?, ?, ?)",
             (run.id, run.agent_name, run.mode, run.received_at.isoformat(), run.model_dump_json()),
         )
-    return run
+
+
+def has_runs() -> bool:
+    with connect() as connection:
+        return connection.execute("SELECT 1 FROM runs LIMIT 1").fetchone() is not None
 
 
 def get_run(run_id: str) -> Run | None:

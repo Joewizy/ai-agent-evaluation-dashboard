@@ -12,7 +12,7 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False)
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Response  # noqa: E402
 
-from app import judge, review, storage
+from app import judge, review, sample, storage
 from app.diagnose import diagnose
 from app.evaluate import evaluate, load_metrics
 from app.schemas import MetricInfo, Resolution, ResolutionIn, Review, ReviewIn, RunIn, RunReport, RunRow, RunStatus, Summary
@@ -43,7 +43,9 @@ def catch_up() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Evaluate any runs left waiting when the server last stopped, without delaying startup."""
+    """Load the sample runs if they are switched on, then evaluate any runs left waiting when the server
+    last stopped, without delaying startup."""
+    sample.load_if_empty()
     threading.Thread(target=catch_up, daemon=True).start()
     yield
 
