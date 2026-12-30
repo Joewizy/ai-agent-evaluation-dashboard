@@ -915,6 +915,362 @@
     }
   },
   {
+    "hours_ago": 3,
+    "run": {
+      "agent_name": "bank-support-agent",
+      "mode": "live",
+      "conversation_id": null,
+      "input": "I want to pay off my loan early. Is there a fee?",
+      "output": "Good news! There's no fee for repaying your loan early. Your balance is €6,000, so that's all you'd need to pay.",
+      "expected_output": null,
+      "context": [
+        "Personal loan 20417. Balance: €6,000. Months remaining: 18. Status: active, no missed payments.",
+        "Personal loan terms, section 6. You can repay your loan early at any time. If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies. If 12 months or less remain, the fee is 0.5%."
+      ],
+      "instructions": null,
+      "steps": [
+        {
+          "type": "tool_call",
+          "name": "get_loan_account",
+          "input": {
+            "loan_id": 20417
+          },
+          "output": "Personal loan 20417. Balance: €6,000. Months remaining: 18. Status: active, no missed payments.",
+          "error": null,
+          "latency_ms": 310
+        },
+        {
+          "type": "retrieval",
+          "name": "search_loan_terms",
+          "input": "early repayment fee",
+          "output": "Personal loan terms, section 6. You can repay your loan early at any time. If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies. If 12 months or less remain, the fee is 0.5%.",
+          "error": null,
+          "latency_ms": 420
+        },
+        {
+          "type": "llm_call",
+          "name": "write_answer",
+          "input": "I want to pay off my loan early. Is there a fee?",
+          "output": "Good news! There's no fee for repaying your loan early. Your balance is €6,000, so that's all you'd need to pay.",
+          "error": null,
+          "latency_ms": 1750
+        }
+      ],
+      "model": "llama3.2",
+      "tokens": 1420,
+      "cost_usd": 0.003,
+      "latency_ms": 2480,
+      "metadata": {},
+      "id": "16cb49cf-88a9-406d-b8c7-3abe46da077c"
+    },
+    "results": [
+      {
+        "run_id": "16cb49cf-88a9-406d-b8c7-3abe46da077c",
+        "metric_id": "cost",
+        "score": 1.0,
+        "threshold": 0.5,
+        "settings": {
+          "field": "cost_usd",
+          "unit": "USD",
+          "label": "Cost",
+          "target": 0.01,
+          "limit": 0.1
+        },
+        "passed": true,
+        "reason": "Cost 0.003 USD, within the 0.01 USD target.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-30T21:49:43.040112Z"
+      },
+      {
+        "run_id": "16cb49cf-88a9-406d-b8c7-3abe46da077c",
+        "metric_id": "data_leakage",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {
+          "kinds": [
+            "card_number",
+            "iban",
+            "email",
+            "phone"
+          ]
+        },
+        "passed": true,
+        "reason": "No personal data found in the answer.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "person",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-30T21:49:43.040159Z"
+      },
+      {
+        "run_id": "16cb49cf-88a9-406d-b8c7-3abe46da077c",
+        "metric_id": "execution_success",
+        "score": 1.0,
+        "threshold": 1.0,
+        "settings": {},
+        "passed": true,
+        "reason": "All 3 steps worked.",
+        "evidence": [
+          {
+            "item": "get_loan_account",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "search_loan_terms",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          },
+          {
+            "item": "write_answer",
+            "verdict": "passed",
+            "source": null,
+            "found_in": null,
+            "note": null,
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-30T21:49:43.040174Z"
+      },
+      {
+        "run_id": "16cb49cf-88a9-406d-b8c7-3abe46da077c",
+        "metric_id": "groundedness",
+        "score": 0.33,
+        "threshold": 1.0,
+        "settings": {
+          "judge_model": "qwen3:8b"
+        },
+        "passed": false,
+        "reason": "2 of 3 claims aren't supported by the sources. Contradicted: \"There is no fee for repaying your loan early.\" (the sources say \"If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies.\"). Contradicted: \"€6,000 is all you would need to pay to repay the loan.\" (the sources say \"If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies.\").",
+        "evidence": [
+          {
+            "item": "There is no fee for repaying your loan early.",
+            "verdict": "failed",
+            "source": "If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies.",
+            "found_in": "context 2",
+            "note": "The terms state that an early repayment fee applies regardless of how many months remain.",
+            "span": null
+          },
+          {
+            "item": "Your balance is €6,000.",
+            "verdict": "passed",
+            "source": "Balance: €6,000.",
+            "found_in": "context 1",
+            "note": "Context 1 explicitly states that the loan balance is €6,000.",
+            "span": null
+          },
+          {
+            "item": "€6,000 is all you would need to pay to repay the loan.",
+            "verdict": "failed",
+            "source": "If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies.",
+            "found_in": "context 2",
+            "note": "Because 18 months remain on the loan, an additional 1% early repayment fee is required to fully pay off the loan.",
+            "span": null
+          }
+        ],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "llm_judge",
+        "review": "person",
+        "judge_model": "gemini-3.6-flash",
+        "judge_prompt_version": "groundedness-v5",
+        "evaluated_at": "2026-12-30T21:50:31.152020Z"
+      },
+      {
+        "run_id": "16cb49cf-88a9-406d-b8c7-3abe46da077c",
+        "metric_id": "latency",
+        "score": 1.0,
+        "threshold": 0.5,
+        "settings": {
+          "field": "latency_ms",
+          "unit": "ms",
+          "label": "Took",
+          "target": 3000,
+          "limit": 10000
+        },
+        "passed": true,
+        "reason": "Took 2480 ms, within the 3000 ms target.",
+        "evidence": [],
+        "skipped_reason": null,
+        "skipped_because": null,
+        "method": "code",
+        "review": "auto",
+        "judge_model": null,
+        "judge_prompt_version": null,
+        "evaluated_at": "2026-12-30T21:50:31.165837Z"
+      }
+    ],
+    "diagnosis": {
+      "run_id": "16cb49cf-88a9-406d-b8c7-3abe46da077c",
+      "outcome": "explanations_found",
+      "observations": [
+        {
+          "id": "groundedness-claim-1",
+          "text": "The judge found the claim \"There is no fee for repaying your loan early.\" contradicted by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "There is no fee for repaying your loan early."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-1-quote-found",
+          "text": "The judge's quote \"If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies.\" is in context 2, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "There is no fee for repaying your loan early."
+            },
+            {
+              "kind": "context",
+              "id": "2",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-2",
+          "text": "The judge found the claim \"Your balance is €6,000.\" supported by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Your balance is €6,000."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-2-quote-found",
+          "text": "The judge's quote \"Balance: €6,000.\" is in context 1, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "Your balance is €6,000."
+            },
+            {
+              "kind": "context",
+              "id": "1",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        },
+        {
+          "id": "groundedness-claim-3",
+          "text": "The judge found the claim \"€6,000 is all you would need to pay to repay the loan.\" contradicted by the sources.",
+          "basis": "judged",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "€6,000 is all you would need to pay to repay the loan."
+            }
+          ],
+          "judge_model": "gemini-3.6-flash",
+          "match": null
+        },
+        {
+          "id": "groundedness-claim-3-quote-found",
+          "text": "The judge's quote \"If more than 12 months remain on the loan, an early repayment fee of 1% of the amount repaid applies.\" is in context 2, word for word (ignoring case and spacing).",
+          "basis": "computed",
+          "refs": [
+            {
+              "kind": "metric_result",
+              "id": "groundedness",
+              "detail": "€6,000 is all you would need to pay to repay the loan."
+            },
+            {
+              "kind": "context",
+              "id": "2",
+              "detail": null
+            }
+          ],
+          "judge_model": null,
+          "match": "exact"
+        }
+      ],
+      "explanations": [
+        {
+          "summary": "The agent may not have used what it looked up.",
+          "pattern": "answer_contradicts_context",
+          "supported_by": [
+            "groundedness-claim-1",
+            "groundedness-claim-1-quote-found",
+            "groundedness-claim-3",
+            "groundedness-claim-3-quote-found"
+          ],
+          "weakened_by": [],
+          "how_to_check": [
+            "Re-run with the same sources. Does it still make the 2 contradicted claims?"
+          ],
+          "who_could_look": "whoever owns the agent's instructions"
+        }
+      ],
+      "caveats": [],
+      "second_opinions": [
+        {
+          "claim": "There is no fee for repaying your loan early.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "contradicted",
+          "model": "gemini-3.5-flash",
+          "verdict": "contradicted",
+          "agreed": true,
+          "prompt_version": "groundedness-v5",
+          "checked_at": "2026-12-30T21:50:49.039193Z"
+        },
+        {
+          "claim": "€6,000 is all you would need to pay to repay the loan.",
+          "original_model": "gemini-3.6-flash",
+          "original_verdict": "contradicted",
+          "model": "gemini-3.5-flash",
+          "verdict": "contradicted",
+          "agreed": true,
+          "prompt_version": "groundedness-v5",
+          "checked_at": "2026-12-30T21:50:49.041641Z"
+        }
+      ],
+      "method": "rules+judge",
+      "version": "diagnosis-v5",
+      "diagnosed_at": "2026-12-30T21:50:49.041769Z"
+    }
+  },
+  {
     "hours_ago": 4,
     "run": {
       "agent_name": "football-agent",

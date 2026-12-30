@@ -3,7 +3,7 @@
 export type Window = "24h" | "7d" | "30d";
 
 /** The window used when the URL names none. */
-export const DEFAULT_WINDOW: Window = "24h";
+export const DEFAULT_WINDOW: Window = "30d";
 
 export const WINDOWS: { value: Window; label: string }[] = [
   { value: "24h", label: "Last 24 hours" },

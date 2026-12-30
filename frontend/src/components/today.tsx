@@ -60,7 +60,7 @@ export function TodayView() {
       <PageTitle
         eyebrow={dateLine}
         title="Overview"
-        sub={`Finished agent runs ${windowNoun(window)}, and the work waiting for review.`}
+        sub="Checks AI agent runs for unsupported answers, leaked data, failed steps, speed and cost."
       >
         <Select id="since-today" label="Showing" value={window} onChange={(e) => setParam("since", e.target.value === DEFAULT_WINDOW ? null : e.target.value)}>
           {WINDOWS.map((w) => (

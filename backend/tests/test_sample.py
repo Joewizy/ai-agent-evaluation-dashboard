@@ -25,7 +25,7 @@ def test_an_empty_database_starts_with_evaluated_sample_runs(monkeypatch):
     monkeypatch.setattr(judge, "ask", no_judge)
     with TestClient(app) as client:  # entering the client runs startup
         rows = recent_runs(client)
-        assert len(rows) == 5
+        assert len(rows) == 6
         assert {row["status"] for row in rows} == {"needs_review", "passed"}
         for row in rows:
             report = client.get(f"/runs/{row['id']}").json()
@@ -33,7 +33,7 @@ def test_an_empty_database_starts_with_evaluated_sample_runs(monkeypatch):
 
 
 def test_a_restart_does_not_load_them_twice():
-    assert sample.load_if_empty() == 5
+    assert sample.load_if_empty() == 6
     assert sample.load_if_empty() == 0
 
 
